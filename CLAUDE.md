@@ -2,6 +2,7 @@
 
 Watch Tonight: a personal TV tracker. Start with README.md for what each folder is.
 
+- The list is filled by an agent that follows `docs/daily-check.md` once a day, through `scripts/wt-curl`.
 - The apps' web server: `npm run dev`, `npm run build`, `npm run lint`. Next.js route handlers in `app/api`, plus
   `public/`; path alias `@/*`. There is no web version.
 - Backend: read `convex/_generated/ai/guidelines.md` before changing anything in `convex/`. A plain `query`, `mutation`
