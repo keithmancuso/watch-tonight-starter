@@ -1,0 +1,820 @@
+/* Watch Tonight for Samsung TV — 1920×1080, read at 10 ft. */
+/* Design tokens (2026-12-31). Every tab draws from these: new screens should too, rather than picking their own sizes. */
+:root {
+  --page: #0b0b0d;
+  /* type: display = screen heroes, headline = heroes inside a card, title = sheets, heading = section and tray names,
+     body = rows, buttons, lead text, card = tile titles and longer text, meta = everything secondary, small = badges */
+  --t-display: 76px; --t-headline: 52px; --t-title: 44px; --t-heading: 34px; --t-body: 28px; --t-card: 24px; --t-meta: 22px; --t-small: 18px;
+  --ink-1: rgba(255, 255, 255, 0.92); --ink-2: rgba(255, 255, 255, 0.64);
+  /* cards and tiles share one corner and one shadow; buttons are pills */
+  --radius: 18px;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-float: 0 16px 48px rgba(0, 0, 0, 0.5);
+  --surface: rgba(255, 255, 255, 0.075);
+  --control: rgba(255, 255, 255, 0.14);
+  /* focus: a dark gap, a crisp white ring, a soft glow. The gap keeps the ring visible on white and yellow buttons. */
+  --focus-scale: 1.05;
+  --focus-ring: 0 0 0 4px #0b0b0d, 0 0 0 8px #fff, 0 0 36px 10px rgba(var(--glow), 0.24);
+  /* what the day changes (js/day.js): the accent on kickers and the current dot, and the tint of the focus glow */
+  --day: #ffd166; --day-dot: #fff; --glow: 255, 255, 255;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0b0b0d; color: #f2f2f5;
+  font-family: "SamsungOne", "Samsung Sans", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+#app { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+img { display: block; }
+img.broken { visibility: hidden; }
+.hidden { display: none !important; }
+
+/* ---------------------------------------------------------------- focus: the only focus style in the app */
+/* No screen adds its own: a focused element never changes its fill, so what is selected and what is focused stay apart. */
+/* Only the scale eases; the ring is painted once, since animating a shadow redraws it every frame on the TV. */
+.f { transition: transform 0.15s ease; }
+#app .f.focused { transform: scale(var(--focus-scale)); z-index: 3; opacity: 1; box-shadow: var(--focus-ring); }
+#app .player-focus.focused { box-shadow: none; }
+/* 5% of something wide is a lot of pixels: big pieces grow just enough to lift, so they stay clear of their neighbours. */
+.game, .row-btn, .sheet-btn, .game-hero { --focus-scale: 1.015; }
+.fp-art, .set-card { --focus-scale: 1.02; }
+.fp-card.lead .fp-art { --focus-scale: 1.008; }
+.house-cam { --focus-scale: 1.012; }
+.house-tile { --focus-scale: 1.03; }
+.wx-hour { --focus-scale: 1; }
+
+/* ---------------------------------------------------------------- tab bar */
+/* Like Samsung's own top menu: bare icons and a solid white fill on the current tab only, with
+   no outline around the menu (his pick, 2026-12-31), starting at the page's left margin. The shade behind it keeps the icons readable over bright art and scrolled rows. */
+#tabs { position: absolute; z-index: 20; top: 24px; left: 0; width: 1920px; height: 82px; transition: opacity 0.22s ease; }
+/* A fade, not a strip with a line under it: Alex tried that on the TV and went back (2026-12-31). */
+#tabs::before { content: ''; position: absolute; z-index: -1; left: 0; top: -24px; width: 1920px; height: 178px;
+  background: linear-gradient(rgba(11, 11, 13, 0.78), rgba(11, 11, 13, 0.5) 60%, rgba(11, 11, 13, 0)); pointer-events: none; }
+/* Once a page has scrolled under the menu: solid, so rows pass beneath it. */
+#tabs::after { content: ''; position: absolute; z-index: -1; left: 0; top: -24px; width: 1920px; height: 142px; opacity: 0; will-change: opacity;
+  background: linear-gradient(#0b0b0d, #0b0b0d 110px, rgba(11, 11, 13, 0)); pointer-events: none; transition: opacity 0.2s ease; }
+#tabs.over::after { opacity: 1; }
+.tab-slot { position: absolute; left: 0; top: 8px; }
+.tab-slot.has-focus { z-index: 3; }
+.tab { height: 66px; font-size: var(--t-body); font-weight: 600; color: rgba(255, 255, 255, 0.88); }
+/* The current tab: outlined with white words, like the icons beside it; solid white while the remote is on it or its list
+   is open. The pill's own rules are under "tab bar icons". */
+.tab.selected { color: #fff; }
+.tab.selected.focused, #tabs.switching .tab.selected { color: #0b0b0d; }
+.avatar { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%;
+  background: #6d5dfc; color: #fff; font-size: 19px; font-weight: 700; }
+
+/* ---------------------------------------------------------------- clock */
+/* Reads as the right end of the menu, in line with the icons and with no background of its own, but on its own layer: it stays up over
+   sheets and videos, and when the menu fades. Keep what a screen shows at rest out of its spot (x 1500+, y 32 to 98).
+   Only a full-screen YouTube trailer hides it: nothing may be drawn over YouTube's picture. */
+#clock { position: absolute; z-index: 85; top: 32px; right: 96px; height: 66px; pointer-events: none;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6); font-size: 32px; line-height: 66px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink-1); }
+#player.full:not(.hidden) ~ #clock { display: none; }
+/* The date, quieter than the time. In the trailer player it would touch the picture, so only the time stays. */
+#clock { display: flex; }
+#date { margin-right: 20px; font-size: var(--t-card); font-weight: 500; color: var(--ink-2); }
+#day-mark { width: 34px; height: 66px; margin-right: 12px; background: center / 34px 34px no-repeat; }
+#day-mark:empty:not(.on) { display: none; }
+#player.trailers:not(.hidden) ~ #clock #date, #player.trailers:not(.hidden) ~ #clock #day-mark { display: none; }
+
+/* ---------------------------------------------------------------- the day's theme (js/day.js) */
+/* A sprinkling along the top edge, on every tab: inside the menu, over its shade and under its icons, so it comes and goes
+   with the menu. Up to three pictures that take turns being bright; only opacity moves. */
+#day-band { position: absolute; z-index: 0; left: 0; top: -24px; width: 1920px; height: 150px; pointer-events: none; }
+#day-band img { position: absolute; left: 0; top: 0; width: 1920px; height: 150px; will-change: opacity; animation: day-twinkle 5s ease-in-out infinite alternate; }
+#day-band img:nth-child(2) { animation-duration: 7s; animation-delay: -4s; }
+#day-band img:nth-child(3) { animation-duration: 9s; animation-delay: -7s; }
+@keyframes day-twinkle { from { opacity: 1; } to { opacity: 0.35; } }
+.tab-slot { z-index: 1; }
+.day-count { font-variant-numeric: tabular-nums; }
+.day-page { position: absolute; inset: 0; background: #0b0b0d; }
+/* A picture that moves (js/motion.js, js/fireworks.js), laid out in the art's own 1920x1080; the hero shows its middle 800.
+   It has movement of its own, so it skips the slow zoom. */
+.day-live { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; }
+.hero .day-live { top: -140px; }
+.day-live img { max-width: none; object-fit: fill; position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; animation: none !important; }
+.day-live canvas { position: absolute; left: 860px; top: 140px; width: 1060px; height: 800px; }
+.day-page > img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+.day-page::before { content: ''; position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg, rgba(11, 11, 13, 0.85), rgba(11, 11, 13, 0.45) 45%, rgba(11, 11, 13, 0) 75%); }
+.day-words { position: absolute; z-index: 2; left: 96px; bottom: 110px; width: 1060px; }
+.day-words h1 { margin: 14px 0 18px; font-size: 96px; line-height: 1.05; font-weight: 900; letter-spacing: -1px; }
+.day-words .day-big { margin: 6px 0 14px; font-size: 220px; line-height: 1; font-weight: 800; letter-spacing: -6px; font-variant-numeric: tabular-nums; }
+.day-words p { font-size: 32px; line-height: 1.45; color: var(--ink-1); }
+.day-words small { display: block; margin-top: 26px; font-size: var(--t-small); color: var(--ink-2); }
+
+/* ---------------------------------------------------------------- screens */
+#screen, #screen-out { position: absolute; inset: 0; }
+.screen { position: absolute; inset: 0; background: var(--page); }
+/* a new tab fades in over the old one (js/app.js show) */
+.pane-in { animation: pane-in 0.16s ease-out both; }
+@keyframes pane-in { from { opacity: 0; } }
+.scroll-y { overflow-y: auto; overflow-x: hidden; scrollbar-width: none; }
+.scroll-y::-webkit-scrollbar, .row-scroll::-webkit-scrollbar { display: none; }
+.pad { padding: 170px 96px 80px; }
+.pad.narrow { max-width: 1240px; margin: 0 auto; }
+.empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  text-align: center; padding: 0 300px; }
+.empty h2 { font-size: var(--t-title); font-weight: 800; }
+.empty p { font-size: var(--t-body); line-height: 1.4; font-weight: 400; color: var(--ink-2); }
+h2.section { font-size: var(--t-heading); font-weight: 800; margin: 56px 0 26px; display: flex; align-items: baseline; gap: 16px; }
+h2.section:first-child { margin-top: 0; }
+.count { font-size: var(--t-meta); font-weight: 500; color: var(--ink-2); }
+.footer { margin-top: 56px; font-size: var(--t-meta); font-weight: 400; color: var(--ink-2); }
+
+/* ---------------------------------------------------------------- tiles */
+.grid { display: grid; grid-template-columns: repeat(5, 320px); gap: 44px 32px; }
+.card { width: 320px; flex: 0 0 auto; }
+.tile { position: relative; width: 320px; height: 180px; border-radius: var(--radius); overflow: hidden; background: #1d1d22; box-shadow: var(--shadow); }
+.tile img { width: 100%; height: 100%; object-fit: cover; }
+.tile img, .fp-art img { transition: opacity 0.35s ease; }
+.tile img.coming, .fp-art img.coming { opacity: 0; }
+/* tile-shaped stand-ins while a tab's first data loads; they breathe together, which only costs an opacity */
+.waiting { animation: waiting 1.6s ease-in-out infinite alternate; }
+@keyframes waiting { from { opacity: 1; } to { opacity: 0.5; } }
+.waiting i { display: block; border-radius: var(--radius); background: rgba(255, 255, 255, 0.09); }
+.waiting .w-line { height: 24px; border-radius: 12px; }
+.waiting .w-head { width: 300px; height: 34px; margin-left: 96px; border-radius: 17px; }
+.waiting .w-hero { position: absolute; left: 96px; top: 318px; }
+.waiting .w-hero .w-line { width: 220px; }
+.waiting .w-hero .w-title { width: 760px; height: 76px; margin: 26px 0; }
+.waiting .w-hero .w-line.long { width: 540px; }
+.waiting .w-hero .w-btn { width: 330px; height: 66px; margin-top: 74px; border-radius: 33px; }
+.waiting.w-up { margin-top: -116px; }
+.home .waiting.w-up { margin-top: 0; }
+.waiting .w-row { height: 140px; margin: 0 96px 14px; }
+.tile img.fit { position: relative; object-fit: contain; }
+.tile img.art-fill { position: absolute; inset: 0; object-fit: cover;
+  filter: blur(22px) brightness(0.55); transform: scale(1.25); }
+.noart { width: 100%; height: 100%; background: linear-gradient(135deg, #2a2a33, #16161b); }
+.svc-badge { position: absolute; left: 10px; bottom: 10px; height: 34px; min-width: 58px; padding: 0 8px; border-radius: 9px; display: flex;
+  align-items: center; justify-content: center; color: #fff; background: #2a2a33; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45); }
+.tile .svc-badge img { width: auto; height: 20px; max-width: 74px; object-fit: contain; filter: brightness(0) invert(1); }
+.tile .svc-badge.app-netflix img { height: 24px; }
+.tile .svc-badge.app-disney img { height: 28px; }
+.tile .svc-badge.app-paramount img { height: 27px; }
+.tile .svc-badge.app-prime img, .tile .svc-badge.app-max img, .tile .svc-badge.app-starz img { height: 38px; }
+.svc-badge b { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+.meta { padding-top: 20px; }
+.title-line { display: flex; align-items: baseline; gap: 12px; }
+.title-line .t { flex: 1; font-size: var(--t-card); font-weight: 600; line-height: 1.25; display: -webkit-box;
+  -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--ink-1); }
+.card.has-focus .t { color: #fff; }
+.sub { font-size: var(--t-meta); margin-top: 6px; font-weight: 400; color: var(--ink-2); }
+.note { font-size: var(--t-meta); line-height: 1.35; margin-top: 6px; display: -webkit-box; -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical; overflow: hidden; font-weight: 400; color: var(--ink-2); }
+.star { position: absolute; top: 12px; left: 12px; width: 38px; height: 38px; border-radius: 50%; background: rgba(0, 0, 0, 0.5);
+  color: #ffcc33; font-size: var(--t-meta); display: flex; align-items: center; justify-content: center; }
+.pill { position: absolute; top: 12px; right: 12px; padding: 6px 12px; border-radius: 999px; font-size: var(--t-small); font-weight: 700;
+  color: #fff; background: rgba(0, 0, 0, 0.65); }
+.pill.new { background: #e50914; }
+.pill.decision { left: 12px; right: auto; }
+.pill.live { position: static; background: #e50914; margin-left: 12px; }
+.pill.final { position: static; background: rgba(255, 255, 255, 0.18); margin-left: 12px; }
+.svc { display: inline-flex; align-items: center; gap: 10px; }
+.svc i { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
+.rt { display: inline-flex; align-items: center; gap: 6px; font-size: var(--t-meta); font-weight: 600; white-space: nowrap; }
+.rt i { width: 16px; height: 16px; border-radius: 50%; display: inline-block; background: #fa320a; }
+.rt.rotten i { background: #6ac238; border-radius: 40% 60% 50% 50%; }
+
+/* ---------------------------------------------------------------- hero picture, trays */
+.backdrop { position: absolute; inset: 0; }
+.backdrop > img, .backdrop .layer { position: absolute; inset: 0; width: 100%; height: 100%; }
+.backdrop img { width: 100%; height: 100%; object-fit: cover; transform-origin: top right; animation: push 24s linear forwards; will-change: transform; }
+.backdrop .layer { opacity: 0; transition: opacity 0.6s ease; }
+.backdrop .layer.in { opacity: 1; }
+@keyframes push { from { transform: scale(1); } to { transform: scale(1.12); } }
+.tray { padding: 56px 0 0; }
+.tray h2 { font-size: var(--t-heading); font-weight: 800; padding: 0 96px; }
+.row-scroll { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.row { display: flex; gap: 32px; padding: 30px 96px 24px; width: max-content; }
+.yt-connect { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; font-size: var(--t-card);
+  font-weight: 700; color: #fff; background: linear-gradient(135deg, #c4302b, #7a1512); }
+/* Your YouTube channels (2026-12-31): round pictures, and a channel's own full-screen page of videos. */
+.channels .row { gap: 20px; }
+.channels .card { width: 220px; text-align: center; overflow-wrap: anywhere; }
+.ch-logo { position: relative; width: 180px; height: 180px; border-radius: 50%; overflow: hidden; background: #2a2a33; display: flex;
+  align-items: center; justify-content: center; flex: 0 0 auto; }
+.channels .t { font-size: var(--t-meta); }
+.channels .ch-logo { margin: 0 20px; }
+.channels .row { padding-left: 76px; }
+.ch-logo b { font-size: var(--t-title); color: var(--ink-2); }
+.ch-logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sheet-panel.page { width: 1920px; padding: 0 96px 80px; background: var(--page); box-shadow: none; }
+.sheet-panel.page::before { margin: 0 -96px; background: linear-gradient(#0b0b0d 110px, rgba(11, 11, 13, 0)); }
+.ch-head { display: flex; align-items: center; gap: 36px; }
+.ch-head .ch-logo { width: 130px; height: 130px; }
+.ch-head h2 { font-size: var(--t-title); font-weight: 800; }
+.ch-head p { margin-top: 6px; font-size: var(--t-card); color: var(--ink-2); }
+.tray.ch-videos { padding: 48px 0 0; }
+.pill.length { top: auto; bottom: 12px; }
+.yt-mark { width: 64px; height: 44px; border-radius: 12px; background: #fff; color: #c4302b; font-size: var(--t-meta);
+  display: flex; align-items: center; justify-content: center; }
+.yt-code { margin: 34px 0 10px; padding: 26px; border-radius: var(--radius); background: rgba(255, 255, 255, 0.1); text-align: center;
+  font-size: 64px; font-weight: 800; letter-spacing: 8px; font-family: monospace; }
+.tail { height: 200px; }
+
+/* ---------------------------------------------------------------- Sports */
+.sports h2.section:first-child { margin-top: 0; }
+.sports .no-hero { padding-top: 250px; }
+.chip { padding: 14px 30px; border-radius: 999px; font-size: var(--t-card); font-weight: 600; background: var(--control); }
+.chip.on { background: rgba(255, 255, 255, 0.24); }
+.games { display: flex; flex-direction: column; gap: 14px; }
+.game { display: grid; grid-template-columns: 220px 150px 1fr auto; align-items: center; gap: 28px; padding: 22px 32px;
+  border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+.game.plain { opacity: 0.7; }
+.when { font-size: var(--t-body); font-weight: 700; display: flex; align-items: center; }
+.logos { display: flex; gap: 14px; }
+.logos img { width: 60px; height: 60px; object-fit: contain; }
+.what .t { font-size: var(--t-body); font-weight: 700; }
+.standings { display: flex; gap: 36px; margin-top: 6px; font-size: var(--t-meta); font-variant-numeric: tabular-nums; font-weight: 400; color: var(--ink-2); }
+.standings b { font-weight: 700; }
+.btn { display: inline-block; padding: 12px 24px; border-radius: 999px; background: var(--control); font-size: var(--t-meta); font-weight: 700; margin-left: 10px; }
+.quiet { font-size: var(--t-meta); font-weight: 400; color: var(--ink-2); }
+
+/* ---------------------------------------------------------------- Movies (always dark) */
+/* No app links between the hero and the first tray here, so the tray itself comes up to where a first row starts (740). */
+.movies .hero + .tray { position: relative; margin-top: -60px; padding-top: 0; }
+/* a top 10's place, big enough to read from the sofa */
+.rank { position: absolute; left: 0; top: 0; min-width: 62px; height: 62px; padding: 0 12px; display: flex; align-items: center; justify-content: center;
+  border-bottom-right-radius: var(--radius); background: rgba(0, 0, 0, 0.72); color: #fff; font-size: var(--t-heading); font-weight: 900; }
+.tile .pill.drop { top: auto; bottom: 12px; background: #1f9d55; }
+.shelf h2 { font-size: var(--t-heading); font-weight: 800; padding: 0 96px; }
+.shelf .row { padding-top: 24px; padding-bottom: 20px; gap: 28px; }
+/* ---------------------------------------------------------------- tab switcher: OK on TV, Weather or Sports (2026-12-31) */
+/* #switcher makes no layer of its own: the scrim goes under the menu bar (z 20) and the panel over it. */
+.switch-scrim { position: absolute; inset: 0; z-index: 19; background: rgba(0, 0, 0, 0.5); }
+.switch-panel { position: absolute; z-index: 30; top: 97px; padding: 8px 10px 12px; border-radius: 0 0 33px 33px;
+  background: #fff; box-shadow: 0 34px 44px -10px rgba(0, 0, 0, 0.55); display: flex; flex-direction: column; gap: 4px;
+  animation: switch-in 0.16s ease-out 0.05s both; }
+/* The pill and its list are one white shape: these square off the pill's two bottom corners. */
+.switch-panel::before, .switch-panel::after { content: ''; position: absolute; top: -32px; width: 33px; height: 33px; }
+.switch-panel::before { left: 0; background: radial-gradient(circle at 100% 0, rgba(255, 255, 255, 0) 30.5px, #fff 31.5px); }
+.switch-panel::after { right: 0; background: radial-gradient(circle at 0 0, rgba(255, 255, 255, 0) 30.5px, #fff 31.5px); }
+@keyframes switch-in { from { opacity: 0; } }
+/* Words line up with the one in the pill. The app's white focus ring can't show on white, so here focus is its dark part. */
+.switch-row { --focus-scale: 1; padding: 13px 20px 13px 70px; border-radius: 26px; font-size: var(--t-body); font-weight: 600; color: #0b0b0d; white-space: nowrap; }
+#app .switch-row.focused { background: rgba(11, 11, 13, 0.08); box-shadow: inset 0 0 0 4px #0b0b0d; }
+/* The scene's lock card: top right, above Dog mode (z 90) and the sheet. */
+.scene-card { position: absolute; z-index: 95; top: 236px; right: 96px; width: 520px; padding: 26px 30px; border-radius: var(--radius); background: rgba(28, 28, 34, 0.96); box-shadow: var(--shadow-float); transition: opacity 0.4s; }
+.scene-card.done { background: rgba(22, 64, 40, 0.96); }
+.scene-card.bad { background: #8a1c1c; }
+.scene-title { font-size: var(--t-body); font-weight: 700; margin-bottom: 14px; }
+.scene-row { display: flex; justify-content: space-between; font-size: var(--t-card); padding: 6px 0; }
+.scene-row.busy .scene-state { opacity: 0.6; }
+.scene-row.bad .scene-state { font-weight: 700; }
+.scene-why { font-size: var(--t-small); opacity: 0.85; margin: -2px 0 6px; }
+.scene-foot { font-size: var(--t-meta); margin-top: 12px; font-weight: 400; color: var(--ink-2); }
+.list { display: flex; flex-direction: column; gap: 12px; }
+.lab-note { font-size: var(--t-meta); line-height: 1.4; margin: -10px 0 24px; max-width: 1300px; font-weight: 400; color: var(--ink-2); }
+.row-btn { display: flex; justify-content: space-between; align-items: center; gap: 30px; padding: 26px 32px; border-radius: var(--radius); background: var(--surface); font-size: var(--t-body); font-weight: 600; }
+.row-btn span { font-size: var(--t-meta); font-weight: 400; text-align: right; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; max-width: 700px; color: var(--ink-2); }
+.apps { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 40px; font-size: var(--t-meta); }
+.apps span { opacity: 0.5; }
+
+/* ---------------------------------------------------------------- sheet (show menu) */
+#sheet { position: absolute; inset: 0; z-index: 40; }
+.sheet-scrim { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.55); }
+.sheet-panel { position: absolute; top: 0; right: 0; bottom: 0; width: 760px; padding: 0 56px 80px; background: rgba(28, 28, 34, 0.97);
+  color: #f2f2f5; box-shadow: -30px 0 80px rgba(0, 0, 0, 0.5); }
+/* A strip the clock sits on: what's in the sheet scrolls under it. */
+.sheet-panel::before { content: ''; position: sticky; display: block; z-index: 4; top: 0; height: 124px; margin: 0 -56px; background: linear-gradient(#1c1c22 110px, rgba(28, 28, 34, 0)); }
+#sheet .sheet-panel { transform: translateX(120px); opacity: 0; transition: transform 0.22s ease-out, opacity 0.22s ease-out; }
+#sheet .sheet-scrim { opacity: 0; transition: opacity 0.22s ease-out; }
+#sheet.shown .sheet-panel { transform: none; opacity: 1; }
+#sheet.shown .sheet-scrim { opacity: 1; }
+.sheet-out { position: absolute; inset: 0; z-index: 39; pointer-events: none; }
+.sheet-out .sheet-panel { transition: transform 0.22s ease-in, opacity 0.22s ease-in; }
+.sheet-out .sheet-scrim { transition: opacity 0.22s ease-in; }
+.sheet-out.gone .sheet-panel { transform: translateX(120px); opacity: 0; }
+.sheet-out.gone .sheet-scrim { opacity: 0; }
+.sheet-head img { width: 100%; height: 365px; object-fit: cover; border-radius: var(--radius); margin-bottom: 26px; }
+.sheet-head.poster { display: flex; gap: 30px; }
+.sheet-head.poster img { width: 220px; height: 330px; flex: 0 0 auto; margin: 0; }
+.sheet-title h2 { font-size: var(--t-title); font-weight: 800; line-height: 1.1; }
+.sheet-meta { display: flex; align-items: center; gap: 20px; font-size: var(--t-card); margin-top: 12px; font-weight: 500; color: var(--ink-2); }
+.sheet-facts { font-size: var(--t-meta); margin-top: 10px; font-weight: 400; color: var(--ink-2); }
+.sheet-blurb { font-size: var(--t-card); line-height: 1.45; margin-top: 16px; font-weight: 400; color: var(--ink-2); }
+.sheet-label { font-size: var(--t-meta); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.5; margin: 30px 0 12px 6px; }
+.sheet-group { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; }
+.sheet-label + .sheet-group { margin-top: 0; }
+.sheet-btn { display: flex; justify-content: space-between; align-items: center; padding: 22px 28px; border-radius: var(--radius); background: var(--surface); font-size: var(--t-body); font-weight: 600; }
+.sheet-btn.primary { background: rgba(255, 255, 255, 0.2); }
+.sheet-btn.current { opacity: 0.6; }
+.check { font-size: var(--t-body); }
+#sheet .pad { padding: 0; }
+
+/* ---------------------------------------------------------------- notice + player */
+#notice { position: absolute; z-index: 60; top: 140px; left: 50%; transform: translateX(-50%); max-width: 1200px; padding: 20px 36px;
+  border-radius: 999px; background: rgba(40, 40, 48, 0.95); font-size: var(--t-body); font-weight: 600; box-shadow: var(--shadow-float); }
+#notice.error { background: #8a1c1c; }
+#player { position: absolute; inset: 0; z-index: 80; background: #000; }
+#player video { width: 100%; height: 100%; }
+.player-focus { position: absolute; width: 1px; height: 1px; }
+/* Trailers in the app (js/trailers.js). Nothing is ever drawn over the YouTube picture: words and strip sit below it. */
+#player.trailers { background: rgba(11, 11, 13, 0.975); }
+.tr-stage { position: absolute; left: 336px; top: 40px; width: 1248px; height: 702px; background: #000; overflow: hidden;
+  transform-origin: 0 0; transition: transform 0.28s ease-out; box-shadow: var(--shadow-float); }
+.tr-poster { width: 100%; height: 100%; object-fit: cover; opacity: 0.5; }
+.tr-stage iframe { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; visibility: hidden; pointer-events: none; }
+.tr-stage iframe.up { visibility: visible; }
+.tr-line { position: absolute; left: 336px; top: 754px; width: 1248px; height: 6px; border-radius: 3px; background: var(--control); overflow: hidden; }
+.tr-line i { display: block; width: 100%; height: 100%; background: #fff; transform: scaleX(0); transform-origin: 0 0; }
+.tr-info { position: absolute; left: 336px; top: 778px; width: 1248px; display: flex; align-items: center; gap: 24px; font-size: var(--t-card); color: var(--ink-2); white-space: nowrap; }
+.tr-info b { font-size: var(--t-heading); color: var(--ink-1); overflow: hidden; text-overflow: ellipsis; }
+.tr-facts { display: flex; align-items: center; gap: 24px; }
+.tr-state { margin-left: auto; font-variant-numeric: tabular-nums; }
+.tr-strip { position: absolute; left: 0; right: 0; top: 862px; height: 180px; overflow: hidden; }
+.tr-row { position: absolute; left: 142px; top: 20px; display: flex; gap: 16px; transition: transform 0.2s ease; }
+.tr-thumb { flex: 0 0 auto; width: 220px; height: 124px; border-radius: var(--radius); overflow: hidden; opacity: 0.5; }
+.tr-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.tr-thumb.on { opacity: 1; box-shadow: var(--focus-ring); }
+#player.trailers.full { background: #000; }
+.full .tr-stage { left: 0; top: 0; width: 1920px; height: 1080px; }
+.full .tr-line, .full .tr-info, .full .tr-strip { display: none; }
+
+/* ---------------------------------------------------------------- Watching: streaming app quick links */
+.quick-links { display: flex; gap: 16px; margin: 0 0 52px; }
+.app-link { flex: 1 1 0; height: 84px; min-width: 0; padding: 0 18px; border-radius: var(--radius); display: flex;
+  align-items: center; justify-content: center; font-size: var(--t-card); font-weight: 800; letter-spacing: -0.01em; color: #fff;
+  background: #2a2a33; white-space: nowrap; box-shadow: var(--shadow); }
+.app-netflix { background: #E50914; }
+.app-prime { background: #00A8E1; }
+.app-disney { background: linear-gradient(135deg, #0B1F5C, #1B5FCB); }
+.app-max { background: linear-gradient(135deg, #002BE7, #6E2CF2); }
+.app-peacock { background: #000; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.18); }
+.app-paramount { background: #0064FF; }
+.app-appletv { background: #1c1c1e; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.18); }
+.app-starz { background: #111; color: #F5F5F5; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.18); }
+.app-youtube { background: #FF0033; }
+.app-spotify { background: #1ED760; }
+.library > .pad + .empty { top: 200px; }
+
+/* ---------------------------------------------------------------- Settings */
+.set-wrap { position: absolute; top: 170px; left: 96px; right: 96px; }
+.set-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+.set-card { height: 236px; padding: 32px; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); display: flex; flex-direction: column; }
+.set-card .gear-icon { width: 60px; height: 60px; margin-bottom: auto; }
+.set-card b { font-size: var(--t-heading); font-weight: 800; }
+.set-card span { margin-top: 6px; font-size: var(--t-meta); color: var(--ink-2); }
+.set-card.leaving .gear-icon { color: #ff8d6b; } .set-card.goodnight .gear-icon { color: #ffc247; } .set-card.system .gear-icon { color: #6eb4ff; }
+.set-cols { display: flex; gap: 56px; margin-top: 56px; }
+.set-cols section { flex: 1; min-width: 0; }
+.set-foot { margin-top: 30px; font-size: var(--t-small); color: var(--ink-2); }
+
+/* ---------------------------------------------------------------- Watching hero */
+/* The one hero: Home, Weather, Sports, Movies and News all use this size, with the kicker and headline
+   ending at 486 (clear of the button), buttons at 548, the dots centered on their own line at
+   669 and the first row below starting at 740. */
+.hero { position: relative; height: 800px; overflow: hidden; }
+.hero .backdrop img { transform-origin: center right; }
+/* Home only: the artwork's own color (js/ambient.js) instead of black, over the picture and on down behind the trays.
+   Both are plain gradients, which are soft already: a blur filter this size is too slow on the TV. */
+.home { z-index: 0; }
+.home-wash { position: absolute; z-index: -1; left: 0; right: 0; top: 0; height: 1640px; }
+.hero-tint { position: absolute; inset: 0; }
+.amb { position: absolute; inset: 0; opacity: 0; transition: opacity 0.6s ease; }
+.amb.in { opacity: 1; }
+/* The tint ends in the solid wash color exactly where the hero ends, so there is no seam into the trays. */
+.home-wash .amb { background: linear-gradient(180deg, hsl(var(--amb)) 49%, hsla(var(--amb), 0) 100%); }
+.hero-tint .amb { background: linear-gradient(180deg, hsla(var(--amb), 0.6) 0%, hsla(var(--amb), 0) 24%, hsla(var(--amb), 0) 52%, hsl(var(--amb)) 100%),
+  radial-gradient(ellipse 1050px 420px at 14% 48%, hsla(var(--amb-glow), 0.45), hsla(var(--amb-glow), 0)),
+  linear-gradient(90deg, hsla(var(--amb), 0.94) 0%, hsla(var(--amb), 0.66) 38%, hsla(var(--amb), 0) 76%); }
+.hero-shade { position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(11, 11, 13, 0.92) 0%, rgba(11, 11, 13, 0.6) 38%, rgba(11, 11, 13, 0) 75%),
+              linear-gradient(180deg, rgba(11, 11, 13, 0) 45%, rgba(11, 11, 13, 0.9) 88%, var(--page) 100%); }
+.hero-text { position: absolute; left: 96px; bottom: 314px; width: 1000px; transition: opacity 0.18s, transform 0.18s; }
+.hero-text.swap { opacity: 0; transform: translateX(30px); }
+.hero-kicker { font-size: var(--t-meta); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--day); }
+.hero-text h1 { font-size: var(--t-display); font-weight: 900; line-height: 1.08; margin: 14px 0 10px; padding-bottom: 8px; letter-spacing: -1px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.hero-text h1.logo-title { position: relative; display: block; margin: 20px 0 22px; padding: 0; }
+.logo-title img { position: absolute; max-width: none; filter: drop-shadow(0 3px 14px rgba(0, 0, 0, 0.45)); }
+.logo-title img.white { filter: brightness(0) invert(1) drop-shadow(0 3px 14px rgba(0, 0, 0, 0.45)); }
+.hero-meta { display: flex; align-items: center; gap: 22px; font-size: var(--t-card); font-weight: 500; color: var(--ink-2); }
+.hero-line { font-size: var(--t-body); line-height: 1.4; margin-top: 14px; max-width: 960px; display: -webkit-box;
+  -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 400; color: var(--ink-2); }
+.hero-buttons { position: absolute; left: 96px; top: 548px; display: flex; gap: 18px; }
+.hero-btn { padding: 16px 34px; border-radius: 999px; font-size: var(--t-body); font-weight: 700; background: var(--control); }
+.hero-btn.primary { background: rgba(255, 255, 255, 0.92); color: #111; }
+/* What the remote does on the hero's button, only while it has focus. */
+.hero-dots { position: absolute; left: 0; right: 0; top: 669px; display: flex; justify-content: center; gap: 10px; }
+.hero-dots i { width: 12px; height: 12px; border-radius: 50%; background: rgba(255, 255, 255, 0.35); }
+.hero-dots i.on { background: var(--day-dot); width: 32px; border-radius: 6px; }
+.pad.under-hero { padding-top: 0; margin-top: -60px; position: relative; }
+
+/* ---------------------------------------------------------------- Watching home: logos and trays */
+.app-link .logo { height: 40px; max-width: 150px; object-fit: contain; filter: brightness(0) invert(1); }
+.app-netflix .logo { height: 50px; }
+.app-disney .logo { height: 52px; }
+.app-paramount .logo { height: 54px; }
+.app-appletv .logo, .app-youtube .logo { height: 42px; }
+.app-spotify .logo { height: 48px; filter: brightness(0); }
+.app-prime .logo { height: 30px; }
+.app-starz .logo { height: 26px; }
+.app-max .logo { height: 30px; }
+.app-link .wordmark { font-size: 34px; font-weight: 900; letter-spacing: -0.04em; display: flex; align-items: flex-start; }
+.app-link .wordmark i { width: 9px; height: 9px; border-radius: 50%; margin: 6px 0 0 3px;
+  background: conic-gradient(#FCCC12, #EF1541, #6E55DC, #069DE0, #05AC3F, #FF7112, #FCCC12); }
+.home .pad.under-hero { padding-bottom: 0; }
+.home .quick-links { margin-bottom: 0; }
+.home .tray { padding-top: 40px; }
+.home .tray h2 { display: flex; align-items: baseline; gap: 16px; }
+.home .tray h2 .count { font-size: var(--t-meta); font-weight: 500; color: var(--ink-2); }
+.home .tray .row { padding-top: 26px; padding-bottom: 30px; }
+.home .tail-pad { padding-top: 10px; padding-bottom: 60px; }
+.home > .empty { position: relative; top: auto; margin-top: 80px; }
+
+/* ---------------------------------------------------------------- tab bar icons */
+/* Everything here moves by transform and opacity only, on one shared timing (js/app.js placeTabs sets the spots). Don't
+   animate a width, a position or a shadow in the bar: the TV has to redraw those every frame and it shows. */
+.tab { position: relative; }
+.tab .tab-icon { position: absolute; left: 26px; top: 13px; display: block; }
+.tab .tab-color, .tab.selected .tab-icon { display: none; }
+.tab.selected .tab-color { display: block; }
+/* the dark part of an icon: lighter while the pill is only an outline (js/app.js COLOR) */
+#tab-watching .tab-color { color: #9d97a4; }
+#tab-movies .tab-color { color: #7488de; }
+#tab-settings .tab-color { color: #9fb1d6; }
+#tab-dog .tab-color { color: #c47c4d; }
+#tab-watching.focused .tab-color, #tabs.switching #tab-watching .tab-color { color: #1b181a; }
+#tab-movies.focused .tab-color, #tabs.switching #tab-movies .tab-color { color: #27305a; }
+#tab-settings.focused .tab-color, #tabs.switching #tab-settings .tab-color { color: #5b6b8c; }
+#tab-dog.focused .tab-color, #tabs.switching #tab-dog .tab-color { color: #9a5a34; }
+.tab-slot { will-change: transform; }
+#tabs.live .tab-slot,
+.tab.selected .tab-pill i, .tab.selected .tab-caret { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+/* The current tab's pill: two ends and a stretch between. Each end is a window (the 48 px margin leaves room
+   for the focus glow) onto a normal pill with the normal focus ring, so together they look like any focused button. */
+.tab-pill { position: absolute; left: 0; top: -48px; height: 162px; visibility: hidden; }
+.tab.selected .tab-pill { visibility: visible; }
+#app .tab.focused { box-shadow: none; }
+.tab-pill i { position: absolute; left: 0; top: 0; height: 162px; overflow: hidden; transform-origin: 0 0; }
+.tab-pill .pill-l::before, .tab-pill .pill-r::before { content: ''; position: absolute; top: 48px; height: 66px; width: 260px; border-radius: 33px; box-shadow: inset 0 0 0 3px #fff; }
+#tabs.switching .tab-pill .pill-l::before, #tabs.switching .tab-pill .pill-r::before { background: #fff; }
+.tab.focused .tab-pill .pill-l::before, .tab.focused .tab-pill .pill-r::before { background: #fff; box-shadow: var(--focus-ring); }
+.tab-pill .pill-l { left: -48px; width: 81px; } .tab-pill .pill-l::before { left: 48px; }
+.tab-pill .pill-r { width: 81px; } .tab-pill .pill-r::before { right: 48px; }
+/* The stretch between the ends is stripes, not a shadow: a stretched shadow blurs wider. The glow is the ring's, as a
+   gradient; the body is solid, so it may overlap the ends by a pixel and leave no seam. */
+.tab-pill .pill-glow, .tab-pill .pill-body { width: 100px; }
+.tab-pill .pill-body { top: 48px; height: 66px; background: linear-gradient(#fff 3px, transparent 3px, transparent 63px, #fff 63px); }
+#tabs.switching .tab-pill .pill-body { background: #fff; }
+.tab.focused .tab-pill .pill-body { top: 40px; height: 82px; background: linear-gradient(#fff 4px, #0b0b0d 4px, #0b0b0d 8px, #fff 8px, #fff 74px, #0b0b0d 74px, #0b0b0d 78px, #fff 78px); }
+.tab-pill .pill-glow::before, .tab-pill .pill-glow::after { content: ''; position: absolute; left: 0; top: 0; width: 100px; height: 42px; opacity: 0;
+  background: linear-gradient(rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, 0.009) 6px, rgba(255, 255, 255, 0.018) 12px, rgba(255, 255, 255, 0.032) 18px, rgba(255, 255, 255, 0.052) 24px, rgba(255, 255, 255, 0.079) 30px, rgba(255, 255, 255, 0.109) 36px, rgba(255, 255, 255, 0.141) 42px); }
+.tab-pill .pill-glow::after { top: auto; bottom: 0; transform: scaleY(-1); }
+.tab.focused .tab-pill .pill-glow::before, .tab.focused .tab-pill .pill-glow::after { opacity: 1; }
+/* The word beside the icon */
+.tab-label { position: absolute; left: 66px; top: 13px; width: 300px; height: 40px; overflow: hidden; opacity: 0; }
+.tab.selected .tab-label { opacity: 1; transition: opacity 0.22s ease 0.06s; }
+.tab-word { position: absolute; left: 0; top: 0; padding-left: 14px; line-height: 40px; white-space: nowrap; font-weight: 700;
+  transform: translateY(26px); }
+.tab.selected .tab-word { transform: none; transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+/* a new pick rolls the word up, like a wheel */
+.tab.selected .tab-word.in { animation: word-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.tab.selected .tab-word.out { animation: word-out 0.2s ease-in both; }
+@keyframes word-in { from { transform: translateY(38px); opacity: 0; } }
+@keyframes word-out { to { transform: translateY(-38px); opacity: 0; } }
+.tab-caret { position: absolute; left: 0; top: 13px; width: 16px; height: 16px; opacity: 0.45; }
+.tab-caret svg { display: block; transition: transform 0.2s ease; }
+#tabs.switching .tab.selected .tab-caret svg { transform: rotate(180deg); }
+.app-prime .logo, .app-max .logo { height: 80px; max-width: 170px; }
+.app-starz .logo { height: 76px; max-width: 150px; }
+/* hero scrolled away: stop its slow zoom */
+.hero.paused .backdrop img { animation-play-state: paused; }
+
+/* ---------------------------------------------------------------- News (2026-12-29) */
+/* Weather: its picture on the right of the hero, fading into the page on the left and below. */
+.video-hero { --fade: 11, 11, 13; }
+.video-hero .backdrop { left: 498px; }
+.video-hero .hero-shade { background: linear-gradient(90deg, rgb(var(--fade)) 38%, rgba(var(--fade), 0.9) 45%, rgba(var(--fade), 0) 66%),
+  linear-gradient(180deg, rgba(var(--fade), 0) 66%, rgba(var(--fade), 0.85) 92%, rgb(var(--fade)) 100%); }
+.video-hero .hero-text { width: 760px; }
+.video-hero .hero-line { -webkit-line-clamp: 3; }
+/* News: the day's video fills the screen and plays by itself, like Dog mode; the stories are below. */
+.hero.stage { height: 1080px; background: #000; }
+.stage video { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; }
+.stage-bar { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 96px 44px; transition: opacity 0.6s;
+  display: flex; align-items: center; gap: 40px; background: linear-gradient(0deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.55) 55%, rgba(0, 0, 0, 0) 100%); }
+.stage .hero-btn { min-width: 230px; text-align: center; }
+.stage-line { flex: 1; height: 6px; border-radius: 3px; overflow: hidden; background: rgba(255, 255, 255, 0.28); }
+.stage-line i { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: 0 0; }
+.stage-more { font-size: var(--t-card); font-weight: 600; color: var(--ink-2); }
+.stage + .front { margin-top: 0; }
+.news .shelf { padding-top: 40px; }
+.news .shelf h2 .count { font-size: var(--t-meta); font-weight: 500; margin-left: 12px; color: var(--ink-2); }
+.news-empty { background: linear-gradient(135deg, #15151c, var(--page)); }
+.story-tile .pill.play { top: 12px; right: 12px; }
+.tile.channel { display: flex; align-items: center; justify-content: center; text-align: center;
+  background: linear-gradient(135deg, var(--ch), #000); }
+.tile.channel img { position: absolute; inset: 0; }
+.live-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.75)); }
+.ch-name { position: relative; padding: 0 18px; font-size: 32px; font-weight: 900; line-height: 1.1; color: #fff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6); }
+.pill.live-badge { background: #e50914; }
+.live-card.off .tile { opacity: 0.55; }
+.sub .rt + span { margin-left: 12px; }
+.sub.one { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.player-hint { position: absolute; left: 96px; right: 96px; top: 50px; display: flex; justify-content: space-between; align-items: baseline;
+  gap: 40px; padding: 22px 30px; border-radius: var(--radius); background: rgba(0, 0, 0, 0.6); font-size: var(--t-card); transition: opacity 0.6s; }
+.player-hint b { font-size: var(--t-heading); }
+.player-hint span { opacity: 0.8; white-space: nowrap; }
+.player-hint.gone { opacity: 0; }
+
+/* Every app tile is the same width; logos stay inside it. */
+.app-link .logo { max-width: 100%; }
+.app-link .wordmark { font-size: 30px; }
+
+/* ---------------------------------------------------------------- dog mode */
+.dog-screen { background: #000; overflow: hidden; }
+.dog-still, .dog-screen video { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; }
+.dog-screen video { transition: opacity 1.2s; }
+.dog-screen video.out { opacity: 0; }
+.dog-bar { position: absolute; left: 0; right: 0; bottom: 0; padding: 170px 96px 64px; transition: opacity 0.6s;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.6) 55%, rgba(0, 0, 0, 0) 100%); }
+.dog-status { height: 36px; margin-bottom: 22px; font-size: var(--t-body); font-weight: 600; color: var(--ink-1); }
+.dog-wheels { display: flex; gap: 28px; }
+.dog-wheel { --focus-scale: 1.02; width: 380px; padding: 22px 30px; border-radius: var(--radius); background: rgba(20, 20, 26, 0.72); }
+.dog-wheel h3 { font-size: var(--t-meta); font-weight: 500; color: var(--ink-2); margin-bottom: 10px; }
+.dog-wheel i { display: block; height: 34px; font-style: normal; font-size: var(--t-card); line-height: 34px; color: rgba(255, 255, 255, 0.6); }
+.dog-wheel b { display: block; font-size: var(--t-heading); line-height: 52px; font-weight: 800; white-space: nowrap; }
+/* Dog mode and News, once the remote has rested (WT.fadeChrome in js/util.js) */
+.chrome-idle .dog-bar, .chrome-idle .stage-bar, .chrome-idle #tabs { opacity: 0; }
+
+/* ---------------------------------------------------------------- Home ('house'): the house on one screen (2026-12-31) */
+.house { overflow: hidden; }
+.house-scene { position: absolute; left: 0; top: 0; display: block; }
+.house-shade { position: absolute; inset: 0; background: radial-gradient(ellipse 680px 300px at 240px 230px, rgba(4, 8, 22, 0.5), rgba(4, 8, 22, 0.3) 55%, rgba(4, 8, 22, 0) 100%),
+  linear-gradient(180deg, rgba(4, 8, 18, 0) 740px, rgba(4, 8, 18, 0.5) 830px); }
+.house-readout { position: absolute; left: 96px; top: 158px; width: 880px; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45); }
+.house-readout h1 { font-size: var(--t-display); font-weight: 800; line-height: 1.05; letter-spacing: -1px; }
+.house-readout h1.warn { color: #ffc247; } .house-readout h1.bad { color: #ff8f86; }
+.house-readout p { margin-top: 14px; font-size: var(--t-body); font-weight: 500; color: var(--ink-1); }
+
+.house-cam { position: absolute; left: 1024px; top: 158px; width: 800px; height: 450px; border-radius: var(--radius); overflow: hidden; background: #14161f; box-shadow: var(--shadow-float); }
+#app .house-cam.full { left: 0; top: 0; width: 1920px; height: 1080px; border-radius: 0; z-index: 30; transform: none; transition: none; box-shadow: none; background: #000; }
+.house-cam-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.house-cam.full .house-cam-img { object-fit: contain; }
+.house-cam[data-phase="idle"] .house-cam-img, .house-cam[data-phase="failed"] .house-cam-img { visibility: hidden; }
+.house-cam[data-phase="paused"] .house-cam-img { filter: brightness(0.35); }
+.house-cam-note { position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center; padding: 0 90px;
+  text-align: center; font-size: var(--t-body); font-weight: 600; line-height: 1.35; }
+.house-cam-note:empty { display: none; }
+.house-cam[data-phase="waking"] .house-cam-note { background: rgba(0, 0, 0, 0.35); }
+.house-cam-name { position: absolute; z-index: 1; left: 22px; top: 20px; padding: 8px 18px; border-radius: 999px; font-size: var(--t-meta);
+  font-weight: 700; background: rgba(0, 0, 0, 0.6); }
+.house-cam.full .house-cam-name { left: 44px; top: 36px; }
+.house-cam[data-phase="live"] .house-cam-name::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 10px;
+  border-radius: 50%; background: #ff4b3e; }
+.house-cam-dots { position: absolute; z-index: 1; right: 24px; bottom: 22px; display: flex; gap: 10px; }
+.house-cam-dots i { width: 12px; height: 12px; border-radius: 50%; background: rgba(255, 255, 255, 0.45); }
+.house-cam-dots i.on { width: 32px; border-radius: 6px; background: #fff; }
+
+.house-tiles { position: absolute; left: 0; top: 766px; width: 1920px; height: 290px; padding: 45px 96px; display: flex; gap: 20px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.house-tile { flex: 1 0 274px; min-width: 0; max-width: 420px; height: 200px; padding: 16px 22px; border-radius: var(--radius); background: rgba(24, 28, 42, 0.82); display: flex; flex-direction: column; }
+.house-tile-head { font-size: var(--t-meta); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.house-tile-body { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.house-tile-value { font-size: var(--t-heading); font-weight: 800; line-height: 1.05; letter-spacing: -0.5px; }
+.house-tile-value.big { font-size: 68px; font-weight: 700; letter-spacing: -2px; line-height: 1; font-variant-numeric: tabular-nums; }
+.house-tile-value small { font-size: var(--t-body); font-weight: 600; letter-spacing: 0; opacity: 0.75; margin-left: 6px; }
+.house-tile-sub { font-size: var(--t-meta); font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink-2); }
+.house-art { flex: 0 1 80px; min-width: 40px; color: rgba(255, 255, 255, 0.6); }
+.house-tile.good .house-art { color: #4ade80; } .house-tile.warn .house-art { color: #ffc247; } .house-tile.bad .house-art { color: #ff7a6e; }
+.house-tile.hot .house-art { color: #ff9a4a; } .house-tile.night .house-art { color: #a5b4ff; }
+.house-tile.busy .house-art { color: #fff; animation: house-breathe 1.1s ease-in-out infinite alternate; }
+.house-tile.warn .house-tile-value { color: #ffc247; } .house-tile.bad .house-tile-value { color: #ff8f86; }
+.house-bolt { animation: house-breathe 1.1s ease-in-out infinite alternate; }
+@keyframes house-breathe { from { opacity: 0.35; } to { opacity: 1; } }
+
+/* the picture: colors by the light outside, parts by what the house is doing (js/houseScene.js) */
+.house-scene { --sky-a: #1763b8; --sky-b: #5aa7e0; --sky-c: #cfe8f4; --far: #6f9ab2; --near: #3f6f72; --lawn-a: #3f7a52; --lawn-b: #1d4230;
+  --fence: #a5794f; --fence-post: #8a6240; --drive: #a9acb5; --wall: #f1ece2; --side: #d6d0c5; --roof: #55524f; --trim: #e4dcc6; --glass: #4d6a68; --leaf: #ece8de; --sash: #fbf9f4; --recess: #dcd6cb; --frame: #3a3532; --riser: #85858a; --tread: #a9a9ab;
+  --palm: #4f8a3c; --fan: #3f7d3a; --bark: #6d4a35; --cane: #a3a052; --hedge: #3d6b35; --grass: #4c7f3f; --mulch: #6b4334; --orb: #fff3c4; --cable: #1b1e26; }
+.house-scene[data-light="dusk"] { --sky-a: #1d2a63; --sky-b: #8a4f7f; --sky-c: #ff9a5c; --far: #5a4573; --near: #33294c; --lawn-a: #35404a; --lawn-b: #161d27;
+  --fence: #5e4456; --fence-post: #4a3448; --drive: #5b566c; --wall: #b39ba0; --side: #8d788a; --roof: #2d2538; --trim: #c9b0a8; --glass: #3c3a5c; --leaf: #b8a3a6; --sash: #cdb9ba; --recess: #8f7a88; --frame: #211b2a; --riser: #4f4a60; --tread: #6b6379;
+  --palm: #2b3340; --fan: #232a38; --bark: #33242f; --cane: #5d5148; --hedge: #232b36; --grass: #2c3a40; --mulch: #35262f; --orb: #ffcf8a; --cable: #0c0d14; }
+.house-scene[data-light="night"] { --sky-a: #050a22; --sky-b: #111d4a; --sky-c: #2b3568; --far: #131c44; --near: #0c1330; --lawn-a: #14223a; --lawn-b: #080e1c;
+  --fence: #222a4c; --fence-post: #19203e; --drive: #2b3350; --wall: #59628a; --side: #3f4769; --roof: #161b34; --trim: #767fa5; --glass: #141a38; --leaf: #6a7398; --sash: #7d86aa; --recess: #464e74; --frame: #10142a; --riser: #262d49; --tread: #3a4263;
+  --palm: #14203a; --fan: #101a32; --bark: #161a30; --cane: #2f3650; --hedge: #0f1a2e; --grass: #1a2b42; --mulch: #141829; --orb: #eef1ff; --cable: #04060e; }
+.hs-sky-a { stop-color: var(--sky-a); } .hs-sky-b { stop-color: var(--sky-b); } .hs-sky-c { stop-color: var(--sky-c); }
+.hs-lawn-a { stop-color: var(--lawn-a); } .hs-lawn-b { stop-color: var(--lawn-b); } .hs-orb-a { stop-color: var(--orb); stop-opacity: 0.55; } .hs-orb-b { stop-color: var(--orb); }
+.hs-orb { fill: var(--orb); } .hs-far { fill: var(--far); } .hs-near { fill: var(--near); }
+.hs-drive { fill: var(--drive); } .hs-wall { fill: var(--wall); } .hs-wall.side { fill: var(--side); } .hs-roof { fill: var(--roof); }
+.hs-trim { fill: var(--trim); } .hs-glass, .hs-lite { fill: var(--glass); } .hs-leaf { fill: var(--leaf); }
+.hs-sash { fill: var(--sash); } .hs-frame, .hs-post { fill: var(--frame); } .hs-recess { fill: var(--recess); } .hs-eave { fill: var(--trim); } .hs-rafter { fill: none; stroke: #1b1530; stroke-width: 4; opacity: 0.2; } .hs-shadow { fill: #1b1530; opacity: 0.14; } .hs-foot { fill: #1b1530; opacity: 0.1; }
+.hs-riser { fill: var(--riser); } .hs-tread { fill: var(--tread); } .hs-rail { fill: none; stroke: var(--frame); stroke-width: 5; stroke-linejoin: round; } .hs-rail.thin { stroke-width: 2; }
+.hs-vent { fill: none; stroke: var(--trim); stroke-width: 2; } .hs-lamp { fill: none; stroke: var(--frame); stroke-width: 2; } .hs-paper { fill: #cfd6cd; opacity: 0.35; } .hs-maple { fill: #a63a3a; opacity: 0.55; }
+.hs-wire { fill: none; stroke: var(--frame); stroke-width: 2.5; opacity: 0.7; } .hs-joint { fill: none; stroke: #000; stroke-width: 3; opacity: 0.16; }
+.hs-shag { fill: var(--bark); } .hs-shag-line { fill: none; stroke: #000; stroke-width: 3; opacity: 0.25; } .hs-fan { fill: var(--fan); } .hs-fan path:nth-child(even) { fill: var(--palm); } .hs-fan .hs-stalk { fill: none; stroke: var(--fan); stroke-width: 6; } .hs-fan .hs-dry { fill: #b98a35; } .hs-cane { fill: var(--cane); } .hs-cane-line { fill: none; stroke: #000; stroke-width: 2; opacity: 0.22; }
+.hs-frond { fill: none; stroke: var(--palm); stroke-linecap: round; } .hs-hedge { fill: var(--hedge); } .hs-hedge.back { opacity: 0.85; } .hs-hedge.past { opacity: 0.7; } .hs-grass { fill: var(--grass); } .hs-mulch { fill: var(--mulch); }
+.hs-red { fill: #b8404a; } .hs-gold { fill: #d29a4a; } .hs-pot { fill: #a9583c; } .hs-succulent { fill: #7d5a4c; }
+[data-light="dusk"] .hs-maple, [data-light="night"] .hs-maple { opacity: 0.12; } [data-light="night"] .hs-red, [data-light="night"] .hs-gold, [data-light="night"] .hs-dry, [data-light="night"] .hs-pot { opacity: 0.4; }
+[data-lights="on"] .hs-paper { fill: #fff6df; opacity: 1; } .hs-porchlight { opacity: 0; } [data-light="dusk"] .hs-porchlight { opacity: 0.75; } [data-light="night"] .hs-porchlight { opacity: 0.9; }
+.hs-lit { fill: #ffd27a; }
+.hs-stars, .hs-lit, .hs-open, .hs-look, .hs-car, .hs-cable { opacity: 0; transition: opacity 0.5s ease; }
+[data-light="night"] .hs-stars { opacity: 1; } [data-light="dusk"] .hs-stars { opacity: 0.25; } [data-light="dusk"] .hs-orb { opacity: 0; }
+[data-lights="on"] .hs-window.lights .hs-lit { opacity: 0.95; }
+[data-front="open"] .hs-door.front .hs-open { opacity: 1; }
+[data-front="open"] .hs-door.front .hs-shut { opacity: 0; }
+[data-car="plugged"] .hs-car, [data-car="charging"] .hs-car, [data-car="plugged"] .hs-cable, [data-car="charging"] .hs-cable { opacity: 1; }
+.hs-fence { fill: var(--fence); } .hs-fence-post { fill: var(--fence-post); } .hs-fence-gap { fill: none; stroke: #000; stroke-width: 2; opacity: 0.22; } .hs-crease { fill: none; stroke: #000; stroke-width: 2.5; opacity: 0.18; }
+.hs-body { fill: #d7dce6; } .hs-cabin { fill: #232a3c; } .hs-wheels { fill: #12141c; }
+[data-light="dusk"] .hs-body { fill: #a9a3b8; } [data-light="night"] .hs-body { fill: #7c86a6; }
+.hs-cable path { fill: none; stroke: var(--cable); stroke-width: 6; stroke-linecap: round; } .hs-cable circle { fill: var(--cable); }
+.hs-cable .hs-flow { stroke: #2fdd74; opacity: 0; } [data-car="charging"] .hs-flow { animation: house-breathe 1.1s ease-in-out infinite alternate; }
+[data-car="charging"] .hs-cable circle { fill: #2fdd74; }
+[data-look="front"] [data-part="front"], [data-look="heat"] [data-part="heat"], [data-look="car"] [data-part="car"],
+[data-look="windows"] [data-part="windows"], [data-look="lights"] [data-part="lights"] { opacity: 1; }
+
+#house-sheet .sheet-btn span { color: var(--ink-2); font-size: var(--t-card); } #house-sheet .sheet-btn span.warn { color: #ffc247; } #house-sheet .sheet-btn span.hot { color: #ff9a4a; }
+.temp-set { display: flex; align-items: center; justify-content: space-between; margin: 44px 0 40px; }
+.temp-step { width: 124px; height: 124px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--control); }
+.temp-step.disabled { opacity: 0.3; }
+.temp-target { text-align: center; }
+.temp-target b { display: block; font-size: 168px; font-weight: 700; line-height: 1; letter-spacing: -6px; font-variant-numeric: tabular-nums; margin-right: -24px; }
+.temp-target small { display: block; margin-top: 10px; font-size: var(--t-body); font-weight: 600; color: var(--ink-2); }
+.temp-set.hot b, .temp-set.hot small { color: #ff9a4a; } .temp-set.off b { opacity: 0.4; }
+.house-steps { list-style: none; margin: 26px 0 34px; font-size: var(--t-body); font-weight: 600; line-height: 1.75; }
+.house-steps li::before { content: ''; display: inline-block; width: 10px; height: 10px; margin: 0 18px 4px 2px; border-radius: 50%; background: #a5b4ff; }
+.house-msg { font-size: var(--t-meta); line-height: 1.4; font-weight: 400; color: var(--ink-2); }
+.pin-dots { display: flex; gap: 26px; justify-content: center; margin: 10px 0 40px; }
+.pin-dots i { width: 28px; height: 28px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, 0.6); }
+.pin-dots i.on { background: #fff; border-color: #fff; }
+.pin-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 560px; margin: 0 auto; }
+.pin-key { justify-content: center; font-size: 40px; font-weight: 700; padding: 22px 0; background: var(--control); }
+.pin-key.small { font-size: var(--t-body); }
+
+/* ---------------------------------------------------------------- weather (2026-12-31) */
+.screen.weather { color: #fff; background: rgb(var(--fade)); }
+.wx-clear-day { --fade: 12,63,134; --sky: linear-gradient(180deg, #1f6fc6 0%, #5fa6e6 48%, #b9dcf5 78%); }
+.wx-clear-night { --fade: 8,13,36; --sky: linear-gradient(180deg, #060a20 0%, #14204e 50%, #35336c 82%); }
+.wx-grey-day { --fade: 44,54,70; --sky: linear-gradient(180deg, #56657a 0%, #8494a8 60%, #a9b6c5 85%); }
+.wx-grey-night { --fade: 14,19,28; --sky: linear-gradient(180deg, #10151f 0%, #232c3b 60%, #344053 85%); }
+.wx-rain { --fade: 12,27,41; --sky: linear-gradient(180deg, #13293c 0%, #2b4a62 60%, #46687f 85%); }
+.wx-snow { --fade: 58,74,96; --sky: linear-gradient(180deg, #66788f 0%, #94a6bc 60%, #c3d0de 85%); }
+.wx-storm { --fade: 12,13,22; --sky: linear-gradient(180deg, #100f1c 0%, #2a2644 60%, #453a5e 85%); }
+/* One screen: the Bay (js/bay.js, a canvas) behind everything, the reading top left, the hours, the tiles. */
+.wx-now { overflow: hidden; }
+.wx-stage { position: absolute; inset: 0; background: var(--sky); }
+.wx-bay { display: block; width: 1920px; height: 1080px; }
+.wx-shade { position: absolute; inset: 0; background: radial-gradient(ellipse 820px 430px at 130px 320px, rgba(4, 10, 26, 0.6), rgba(4, 10, 26, 0.42) 60%, rgba(4, 10, 26, 0) 100%),
+  linear-gradient(180deg, rgba(4, 10, 22, 0) 500px, rgba(4, 10, 22, 0.34) 600px); }
+.wx-readout { position: absolute; left: 96px; top: 146px; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35); }
+.wx-when { display: flex; align-items: center; gap: 14px; font-size: var(--t-meta); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.wx-live { width: 14px; height: 14px; border-radius: 50%; background: #ff5b5b; box-shadow: 0 0 0 6px rgba(255, 91, 91, 0.25); }
+.wx-place { font-weight: 500; opacity: 0.75; }
+.wx-big { display: flex; align-items: center; gap: 14px; margin: 2px 0 0 -10px; }
+.wx-temp { font-size: 168px; font-weight: 700; line-height: 1; letter-spacing: -6px; font-variant-numeric: tabular-nums; }
+.wx-temp sup { font-size: 76px; vertical-align: top; position: relative; top: 14px; font-weight: 500; letter-spacing: 0; }
+.wx-cond { font-size: var(--t-title); font-weight: 800; line-height: 1.1; }
+.wx-facts { display: flex; align-items: center; gap: 28px; margin-top: 14px; font-size: var(--t-body); font-weight: 600; white-space: nowrap; }
+.wx-facts > span { display: flex; align-items: center; gap: 8px; }
+.wx-hilo b { font-weight: 700; } .wx-hilo .hi { color: #ffc58a; } .wx-hilo .lo { color: #b4dbff; }
+.wx-facts .wx-hilo { gap: 14px; }
+.wx-range { position: relative; width: 130px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #6eb4ff, #ffd666, #ff8040); }
+.wx-range-dot { position: absolute; top: 50%; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.35); }
+.wx-buttons { position: absolute; left: 96px; top: 456px; display: flex; gap: 18px; }
+.wx-buttons .hero-btn { padding: 12px 30px; min-width: 214px; text-align: center; }
+.wx-buttons .hero-btn:not(.primary) { background: rgba(20, 28, 44, 0.62); }
+.wx-chart { position: absolute; left: 96px; top: 540px; width: 1728px; height: 292px; }
+.wx-cursor { position: absolute; left: 0; top: 0; width: 72px; height: 250px; border-radius: var(--radius); background: rgba(255, 255, 255, 0.16); box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.85); opacity: 0; }
+.playing .wx-cursor { opacity: 1; }
+.wx-chart-svg { position: absolute; inset: 0; overflow: visible; }
+.wx-pt { font-size: 25px; font-weight: 700; fill: #fff; text-anchor: middle; paint-order: stroke; stroke: rgba(0, 0, 0, 0.35); stroke-width: 5px; }
+.wx-axis { font-size: 23px; font-weight: 600; fill: rgba(255, 255, 255, 0.72); text-anchor: middle; }
+.wx-bar-label { font-size: 19px; font-weight: 700; fill: #b7ddff; text-anchor: middle; }
+.wx-hour { position: absolute; top: 0; height: 250px; border-radius: var(--radius); }
+.wx-tiles { position: absolute; left: 96px; top: 846px; width: 1728px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; }
+.wx-tile { height: 200px; padding: 16px 22px; border-radius: var(--radius); background: rgba(255, 255, 255, 0.09); display: flex; flex-direction: column; }
+.wx-tile-head { display: flex; align-items: center; gap: 10px; font-size: var(--t-meta); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; }
+.wx-tile-body { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.wx-tile-value { font-size: 68px; font-weight: 700; letter-spacing: -2px; line-height: 1; font-variant-numeric: tabular-nums; }
+.wx-tile-value small { font-size: var(--t-body); font-weight: 600; letter-spacing: 0; opacity: 0.75; margin-left: 4px; }
+.wx-times { display: block; font-size: 38px; letter-spacing: -1px; line-height: 1.22; }
+.wx-times i { font-style: normal; font-size: 26px; opacity: 0.7; margin-right: 6px; }
+.wx-tile-art { flex: 0 0 auto; width: 88px; height: 88px; }
+.wx-tile-sub { font-size: var(--t-meta); font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink-2); }
+.wx-compass-n { font-size: 15px; font-weight: 800; fill: rgba(255, 255, 255, 0.7); text-anchor: middle; }
+.wx-spin { animation: wx-spin 60s linear infinite; }
+.wx-drift { animation: wx-drift 7s ease-in-out infinite alternate; }
+.wx-fall { animation: wx-fall 1.3s linear infinite; }
+.wx-flash { animation: wx-flash 5s linear infinite; }
+@keyframes wx-spin { to { transform: rotate(360deg); } }
+@keyframes wx-drift { from { transform: translateX(-2px); } to { transform: translateX(3px); } }
+@keyframes wx-fall { from { transform: translateY(-3px); opacity: 0; } 30% { opacity: 1; } to { transform: translateY(6px); opacity: 0; } }
+@keyframes wx-flash { 0%, 88%, 100% { opacity: 1; } 91% { opacity: 0.2; } 94% { opacity: 1; } 96% { opacity: 0.3; } }
+
+/* ---------------------------------------------------------------- News front page (2026-12-31) */
+@font-face { font-family: "WT Serif"; font-weight: 800; src: url("fonts/source-serif-4-800.woff2") format("woff2"); }  /* Source Serif 4, OFL */
+.front { position: relative; margin-top: -60px; padding: 0 96px 10px; }
+.front-only .front { margin-top: 0; padding-top: 170px; }
+.masthead { display: flex; align-items: center; justify-content: space-between; height: 118px;
+  border-top: 6px double rgba(255, 255, 255, 0.85); border-bottom: 2px solid rgba(255, 255, 255, 0.85); }
+.masthead h2 { font-family: "WT Serif", Georgia, serif; font-weight: 800; font-size: 70px; line-height: 1; letter-spacing: -1px; }
+.mh-side { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-size: var(--t-meta); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+.mh-side span { opacity: 0.6; }
+.fp-col .fp-head { font-size: var(--t-body); }
+.fp-top { display: flex; gap: 32px; padding-top: 28px; align-items: flex-start; }
+.fp-top .lead { flex: 0 0 1142px; }
+.fp-col { flex: 1; display: flex; flex-direction: column; gap: 26px; }
+.fp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px 32px; padding-top: 44px; align-items: start; }
+.fp-art { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: #15151c; box-shadow: var(--shadow); }
+.fp-art img { width: 100%; height: 100%; object-fit: cover; }
+.fp-text { padding: 24px 4px 0; }
+.fp-sec { font-size: var(--t-meta); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sec); }
+.fp-head { margin-top: 6px; font-size: var(--t-body); font-weight: 700; line-height: 1.22; display: -webkit-box; -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical; overflow: hidden; }
+.fp-card.lead .fp-head { font-family: "WT Serif", Georgia, serif; font-weight: 800; font-size: var(--t-headline); line-height: 1.12; }
+.fp-gist { margin-top: 8px; font-size: var(--t-card); line-height: 1.35; opacity: 0; max-height: 0; overflow: hidden; transition: opacity 0.2s; font-weight: 400; }
+.fp-card.lead .fp-gist, .fp-card.has-focus .fp-gist { opacity: 0.72; max-height: 70px; }
+.fp-card.lead .fp-gist { font-size: var(--t-card); }
+
+/* one story full screen: OK on a front-page story; Left/Right flips the page */
+.fp-view { position: absolute; inset: 0; background: #000; overflow: hidden; }
+.fp-view .fp-bg { position: absolute; inset: -60px; width: 2040px; height: 1200px; object-fit: cover; filter: blur(50px) brightness(0.45); }
+.fp-view .fp-pic { position: absolute; left: 50%; top: 56px; width: 1200px; height: 675px; margin-left: -600px; border-radius: var(--radius); box-shadow: var(--shadow-float); }
+.fp-view .fp-words { position: absolute; left: 120px; right: 120px; top: 770px; text-align: center; }
+.fp-view .fp-sec { font-size: var(--t-meta); }
+.fp-view .fp-head { font-family: "WT Serif", Georgia, serif; font-weight: 800; font-size: var(--t-headline); line-height: 1.1; -webkit-line-clamp: 2; margin-top: 8px; }
+.fp-view .fp-gist { opacity: 0.8; max-height: none; font-size: var(--t-body); margin-top: 12px; }
+.fp-view .fp-foot { position: absolute; left: 120px; right: 120px; bottom: 34px; display: flex; justify-content: space-between; font-size: var(--t-meta); opacity: 0.6; }
+
+/* tonight's game in the Home hero (suggestion #1, Alex 2026-12-31): the two team logos big on the right */
+.game-backdrop { position: absolute; inset: 0; display: flex; align-items: center; justify-content: flex-end; gap: 40px;
+  padding: 0 120px 140px 0; background: radial-gradient(ellipse at 72% 45%, #1d2a44 0%, #10141f 55%, var(--page) 100%); }
+/* each team's color glows behind its own logo */
+.game-backdrop.colors { background: radial-gradient(ellipse 620px 560px at 66% 38%, rgba(var(--away), 0.55), rgba(var(--away), 0) 100%),
+  radial-gradient(ellipse 620px 600px at 92% 42%, rgba(var(--home), 0.6), rgba(var(--home), 0) 100%), #0e1016; }
+.game-hero .game-backdrop.colors { background: radial-gradient(ellipse 300px 300px at 64% 50%, rgba(var(--away), 0.55), rgba(var(--away), 0) 100%),
+  radial-gradient(ellipse 300px 320px at 92% 50%, rgba(var(--home), 0.6), rgba(var(--home), 0) 100%), #0e1016; }
+.game.colors { background: linear-gradient(90deg, rgba(var(--away), 0.34), rgba(var(--away), 0) 34%), linear-gradient(270deg, rgba(var(--home), 0.34), rgba(var(--home), 0) 40%), rgba(255, 255, 255, 0.06); }
+.game-backdrop img { width: 250px; height: 250px; object-fit: contain; animation: none; will-change: auto; filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.55)); }
+.game-backdrop .at { font-size: 52px; font-weight: 800; opacity: 0.35; }
+.hero-kicker .pill.live { font-size: var(--t-small); letter-spacing: 0.04em; vertical-align: 3px; }
+.hero-text .standings { font-size: var(--t-card); margin-top: 16px; color: var(--ink-2); }
+
+/* Sports tab: today's games drawn like the Home hero's game slide */
+.games.today { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-bottom: 18px; }
+.games.today .game { grid-column: 1 / -1; }
+.game-hero { position: relative; height: 340px; border-radius: var(--radius); overflow: hidden; background: var(--page); box-shadow: var(--shadow); }
+.game-hero .game-backdrop { padding: 0 44px 0 0; gap: 18px; }
+.game-hero .game-backdrop img { width: 120px; height: 120px; }
+.game-hero .game-backdrop .at { font-size: 32px; }
+.game-hero .hero-shade { background: linear-gradient(90deg, rgba(10, 10, 12, 0.94) 0%, rgba(10, 10, 12, 0.62) 42%, rgba(10, 10, 12, 0) 78%); }
+.gh-text { position: absolute; left: 40px; top: 0; bottom: 0; width: 450px; display: flex; flex-direction: column; justify-content: center; }
+.gh-text h1 { font-size: 36px; font-weight: 900; line-height: 1.08; margin: 12px 0 8px; padding-bottom: 8px; letter-spacing: -1px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.gh-text .standings { flex-direction: column; gap: 2px; font-size: var(--t-small); margin-top: 10px; color: var(--ink-2); }
+.gh-text .hero-line { font-size: var(--t-body); margin-top: 12px; }
+.gh-action { margin-top: 20px; display: flex; }
+.gh-action .hero-btn { padding: 12px 26px; font-size: var(--t-card); }
+.gh-action .quiet { font-size: var(--t-card); }
+.game-hero.plain .game-backdrop { opacity: 0.55; }
+.game-hero.final .hero-kicker { color: rgba(255, 255, 255, 0.6); }
+
+/* ---------------------------------------------------------------- Sports: NBA standings (2026-12-31) */
+/* 15 teams a side fit without scrolling: a heading and 15 rows of 54 px, clear of the menu and its label. */
+.standings-page { display: flex; gap: 80px; padding: 184px 96px 0; }
+.conf { flex: 1; min-width: 0; }
+.st-row { display: grid; grid-template-columns: 44px 44px minmax(0, 1fr) 100px 80px 100px 90px; gap: 0 16px; align-items: center; height: 54px;
+  font-size: var(--t-card); color: var(--ink-2); border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+.st-row > span { text-align: right; font-variant-numeric: tabular-nums; }
+.st-row b { color: var(--ink-1); text-align: right; }
+.st-row .logo { width: 40px; height: 40px; object-fit: contain; justify-self: center; }
+.st-row .st-name { text-align: left; font-size: var(--t-body); font-weight: 700; color: var(--ink-1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st-row .st-rec { font-weight: 700; color: var(--ink-1); }
+.st-row .st-up { color: #5fd38d; }
+.st-row.cut { border-bottom: 2px solid rgba(255, 255, 255, 0.4); }
+.st-row.out .st-name, .st-row.out .st-rec, .st-row.out b { color: var(--ink-2); }
+.st-head { font-size: var(--t-small); font-weight: 600; }
+.st-head h2 { grid-column: 1 / 4; font-size: var(--t-heading); font-weight: 800; color: var(--ink-1); white-space: nowrap; }
+
+/* ---------------------------------------------------------------- starting lineups, in the game's panel (2026-12-31) */
+.sheet-panel.wide { width: 1040px; }
+.lineups { margin-top: 26px; }
+.lu-row { display: grid; grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr); align-items: center; height: 104px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.lu-row:first-child { border-top: 0; height: 96px; }
+.lu-row > i { font-style: normal; text-align: center; font-size: var(--t-meta); font-weight: 700; color: var(--ink-2); }
+.lu-team, .lu-player { display: flex; align-items: center; gap: 20px; min-width: 0; }
+.lu-row > :last-child { flex-direction: row-reverse; text-align: right; }
+.lu-team img { width: 72px; height: 72px; object-fit: contain; }
+.lu-team b { display: block; font-size: var(--t-heading); font-weight: 800; line-height: 1.15; }
+.lu-team span, .lu-player span { display: block; font-size: var(--t-meta); color: var(--ink-2); }
+.lu-player { align-self: end; height: 103px; }
+.lu-player img { width: 130px; height: 95px; object-fit: contain; align-self: flex-end; }
+.lu-player > div { min-width: 0; }
+.lu-player b { display: block; font-size: var(--t-body); font-weight: 700; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------------------------------------------------------------- Weather: historical averages (2026-12-31) */
+.wx-history { display: flex; gap: 32px; padding: 196px 96px 0; }
+.wh-card { flex: 1; min-width: 0; height: 770px; padding: 34px 40px; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+.wh-card h2 { font-size: var(--t-heading); font-weight: 800; }
+.wh-nums { display: flex; align-items: flex-start; gap: 56px; margin-top: 22px; height: 172px; }
+.wh-nums label { display: block; font-size: var(--t-meta); font-weight: 600; color: var(--ink-2); }
+.wh-nums b { display: block; font-size: var(--t-display); font-weight: 800; line-height: 1.15; letter-spacing: -1px; white-space: nowrap; }
+.wh-nums b small { font-size: var(--t-heading); font-weight: 600; letter-spacing: 0; margin-left: 6px; opacity: 0.7; }
+.wh-nums .avg b { color: var(--ink-2); }
+.wh-nums p { font-size: var(--t-meta); color: var(--ink-2); }
+.wh-card svg { display: block; width: 100%; margin-top: 26px; }
+.wh-card text { fill: rgba(255, 255, 255, 0.6); font-size: 20px; font-weight: 600; text-anchor: middle; }
+.wh-card text.now { fill: #fff; font-weight: 800; }
+.wh-key { display: flex; gap: 30px; margin-top: 18px; font-size: var(--t-small); color: var(--ink-2); }
+.wh-key i { display: inline-block; width: 16px; height: 16px; border-radius: 5px; margin-right: 10px; vertical-align: -2px; }
+.wx-source { position: absolute; left: 96px; right: 96px; top: 990px; font-size: var(--t-small); color: var(--ink-2); }

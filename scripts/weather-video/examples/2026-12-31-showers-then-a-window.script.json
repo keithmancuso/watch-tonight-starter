@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-31",
+  "title": "Showers, Then a Window",
+  "voice": "af_heart",
+  "scenes": [
+    { "id": "open", "visual": "title", "lines": [
+      { "text": "New Year's Eve in Berkeley starts wet and windy.", "say": "New Year's Eve in Berkeley starts wet and windy." },
+      { "text": "Then comes a break, before more rain overnight.", "say": "Then comes a break, before more rain overnight." } ] },
+    { "id": "temps", "visual": "curve", "range": [6, 16], "callout": "Never above 53°", "lines": [
+      { "text": "Temperatures barely move today.", "say": "Temperatures barely move today." },
+      { "text": "High 40s at sunrise, topping out near 53 this afternoon.", "say": "High forties at sunrise, topping out near fifty-three this afternoon." } ] },
+    { "id": "rain", "visual": "rain", "hour": 4, "lines": [
+      { "text": "The soggiest stretch is before dawn and into the morning commute.", "say": "The soggiest stretch is before dawn, and into the morning commute." },
+      { "text": "The Weather Service gives a small chance of a thunderstorm.", "say": "The Weather Service gives a small chance of a thunderstorm." },
+      { "text": "Chances fade through the afternoon.", "say": "Chances fade through the afternoon." } ] },
+    { "id": "wind", "visual": "wind", "hour": 8, "lines": [
+      { "text": "South winds gust near 30 early, easing by evening.", "say": "South winds gust near thirty early, easing by evening." } ] },
+    { "id": "night", "visual": "tonight", "lines": [
+      { "text": "Tonight, mid 40s.", "say": "Tonight, mid forties." },
+      { "text": "Another round moves in after midnight, so keep an umbrella near the countdown.", "say": "Another round moves in after midnight, so keep an umbrella near the countdown." } ] },
+    { "id": "end", "visual": "end", "lines": [] }
+  ],
+  "sources": [ { "name": "Open-Meteo", "url": "https://open-meteo.com" }, { "name": "National Weather Service, Bay Area office", "url": "https://forecast.weather.gov/product.php?site=MTR&product=AFD&issuedby=MTR" } ]
+}

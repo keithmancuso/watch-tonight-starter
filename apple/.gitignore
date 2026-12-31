@@ -1,0 +1,9 @@
+build/
+DerivedData/
+xcuserdata/
+*.xcuserdatad
+*.xcworkspace
+Packages/**/.build/
+Packages/**/.swiftpm/
+.DS_Store
+Scripts/__pycache__/

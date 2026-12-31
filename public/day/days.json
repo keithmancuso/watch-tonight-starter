@@ -1,0 +1,78 @@
+{
+  "days": {
+    "2026-12-31": {
+      "name": "New Year's Eve",
+      "level": "theme",
+      "accent": "#f3d58a",
+      "color": { "h": 246, "s": 0.4 },
+      "band": ["/day/2026-12-31/band-1.svg", "/day/2026-12-31/band-2.svg", "/day/2026-12-31/band-3.svg"],
+      "mark": "/day/2026-12-31/mark.svg",
+      "slide": {
+        "kicker": "Tonight",
+        "title": "New Year’s Eve",
+        "line": "The first Times Square ball, in 1907, was iron and wood and weighed 700 pounds.",
+        "art": "/day/2026-12-31/art.svg",
+        "live": { "motion": "fireworks", "back": "/day/2026-12-31/back.svg", "front": "/day/2026-12-31/front.svg" }
+      },
+      "story": "New York banned the fireworks at Times Square in 1907, so the Times lowered a lit ball down a pole instead. Only 1942 and 1943 went without one, dimmed for the war.",
+      "source": "Smithsonian Magazine, Scripps News",
+      "countdown": { "to": "2027-01-01T00:00:00-08:00", "label": "left of 2026", "done": "Happy New Year", "doneLine": "It’s 2027." }
+    },
+    "2027-01-01": {
+      "name": "New Year's Day",
+      "level": "theme",
+      "accent": "#ffc98a",
+      "color": { "h": 262, "s": 0.35 },
+      "band": ["/day/2027-01-01/band-1.svg", "/day/2027-01-01/band-2.svg", "/day/2027-01-01/band-3.svg"],
+      "mark": "/day/2027-01-01/mark.svg",
+      "slide": {
+        "kicker": "January 1, 2027",
+        "title": "Happy New Year",
+        "line": "Ellis Island opened on this day in 1892. First through was Annie Moore, a teenager from Ireland.",
+        "art": "/day/2027-01-01/art.svg",
+        "live": { "layers": [
+          { "src": "/day/2027-01-01/sky.svg" },
+          { "src": "/day/2027-01-01/night.svg", "frames": [{ "opacity": 1 }, { "opacity": 0 }], "secs": 8, "repeat": "once" },
+          { "src": "/day/2027-01-01/sun.svg", "box": [965, 220, 840, 840], "frames": [{ "y": 170, "opacity": 0.5 }, { "y": 0 }], "secs": 9, "repeat": "once", "ease": "ease-out" },
+          { "src": "/day/2027-01-01/land.svg", "box": [0, 600, 1920, 480] },
+          { "sparks": [
+            { "area": [1230, 746, 310, 150], "count": 46, "shape": "dash", "length": [30, 110], "size": [4, 7], "life": [1.2, 2.6], "colors": ["#fff3d2", "#ffd58f"], "twinkle": true },
+            { "area": [900, 750, 980, 180], "count": 34, "shape": "dash", "length": [16, 60], "size": [3, 5], "life": [1.5, 3.5], "colors": ["#ffe3b0"], "alpha": 0.55, "twinkle": true }
+          ] },
+          { "src": "/day/2027-01-01/fog.svg", "box": [760, 610, 1300, 200], "frames": [{ "x": -90, "opacity": 0.75 }, { "x": 70, "opacity": 1 }], "secs": 16, "repeat": "swing" },
+          { "src": "/day/2027-01-01/bridge.svg", "box": [860, 470, 1060, 300] },
+          { "src": "/day/2027-01-01/gulls.svg", "box": [0, 330, 180, 90], "frames": [{ "at": 0, "x": 1000, "y": 60, "opacity": 0 }, { "at": 0.12, "x": 1100, "y": 44 }, { "at": 0.5, "x": 1420, "y": 0 }, { "at": 0.9, "x": 1760, "y": -40 }, { "at": 1, "x": 1860, "y": -46, "opacity": 0 }], "secs": 24, "repeat": "loop", "start": 0.2 },
+          { "src": "/day/2027-01-01/shade.svg", "box": [0, 600, 1920, 480], "frames": [{ "opacity": 0.6 }, { "opacity": 0 }], "secs": 8, "repeat": "once" }
+        ] }
+      },
+      "story": "Annie Moore came off the boat from Ireland with her two younger brothers on New Year’s Day, 1892, and was the first person processed at Ellis Island. The station stayed in use until 1954.",
+      "source": "History.com, Irish Times"
+    },
+    "2027-01-02": {
+      "name": "Stardust meets a comet",
+      "level": "note",
+      "color": { "h": 200, "s": 0.4 },
+      "mark": "/day/2027-01-02/mark.svg",
+      "slide": {
+        "kicker": "On this day in 2004",
+        "title": "Catching a comet",
+        "line": "NASA’s Stardust flew past comet Wild 2 and caught some of its dust to bring home.",
+        "art": "/day/2027-01-02/art.svg",
+        "live": { "layers": [
+          { "src": "/day/2027-01-02/sky.svg" },
+          { "src": "/day/2027-01-02/stars.svg", "box": [-120, -60, 2160, 1215], "frames": [{ "x": -60, "y": 26 }, { "x": 60, "y": -26 }], "secs": 30, "repeat": "swing" },
+          { "src": "/day/2027-01-02/tail.svg", "box": [1185, 0, 735, 740], "origin": [1395, 505], "frames": [{ "opacity": 0.8, "rotate": -1 }, { "opacity": 1, "rotate": 1 }], "secs": 3.5, "repeat": "swing" },
+          { "sparks": [
+            { "area": [1400, 470, 50, 70], "count": 46, "shape": "streak", "angle": -24, "spread": 30, "speed": [220, 420], "life": [1.2, 2.2], "length": [40, 130], "size": [3, 6], "colors": ["#e9fdff", "#bdf3fa"], "alpha": 0.6 },
+            { "area": [1350, 470, 80, 80], "count": 60, "angle": 150, "spread": 150, "speed": [18, 60], "life": [3, 6], "size": [4, 9], "colors": ["#eafcff", "#a9e9f2"], "alpha": 0.85 },
+            { "area": [1330, 500, 40, 50], "count": 16, "angle": 146, "spread": 22, "speed": [40, 60], "life": [1.4, 2], "size": [5, 9], "colors": ["#fff0cd"] }
+          ] },
+          { "src": "/day/2027-01-02/rock.svg", "box": [1311, 424, 168, 162], "origin": [1392, 505], "frames": [{ "rotate": 0 }, { "rotate": -360 }], "secs": 48, "repeat": "loop" },
+          { "src": "/day/2027-01-02/craft.svg", "box": [1072, 520, 280, 240], "frames": [{ "x": -16, "y": 12, "rotate": -3 }, { "x": 10, "y": -8, "rotate": 2 }], "secs": 5, "repeat": "swing" }
+        ] }
+      },
+      "story": "The dust was caught in a tray shaped like a tennis racket, filled with aerogel, a solid that is almost all air. Two years later a capsule dropped it by parachute into the Utah desert, the first samples ever brought back from a comet.",
+      "source": "NASA, Smithsonian"
+    }
+  }
+}

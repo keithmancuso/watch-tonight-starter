@@ -1,0 +1,33 @@
+targets:
+  WatchTonightTV:
+    type: application
+    platform: tvOS
+    sources:
+      - path: WatchTonightTV
+        type: syncedFolder     # D28: synchronized folder — adding files needs no regeneration
+    dependencies:
+      - package: WatchTonightKit
+      - target: WatchTonightTVTopShelf     # Top Shelf extension (embedded)
+    info:
+      path: WatchTonightTV/Info.plist
+      properties:
+        CFBundleDisplayName: Watch Tonight
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        WTAPIKey: $(WT_API_KEY)          # WatchTonightKey.swift
+        LSApplicationCategoryType: public.app-category.entertainment
+        UILaunchScreen: {}
+        LSApplicationQueriesSchemes: [nflx, aiv, peacocktv, youtube, hulu, disneyplus]
+        CFBundleURLTypes:
+          - CFBundleURLName: com.example.WatchTonight
+            CFBundleURLSchemes: [watchtonight]
+    settings:
+      base:
+        PRODUCT_NAME: WatchTonight
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.WatchTonight
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon   # XcodeGen's tvOS preset defaults to "App Icon & Top Shelf Image"
+    scheme:
+      testTargets:
+        - package: WatchTonightKit/WatchTonightKitTests
+      commandLineArguments:
+        "-WTScreenshotTab watching": false

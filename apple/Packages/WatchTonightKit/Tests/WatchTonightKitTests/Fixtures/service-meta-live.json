@@ -1,0 +1,58 @@
+[
+    {
+        "_creationTime": 1774138052742.2932,
+        "_id": "j57fahgdkv6fvbxyvnv9h982d183cyvt",
+        "lastScraped": "2026-03-30T21:24:16.000Z",
+        "service": "netflix",
+        "status": "success"
+    },
+    {
+        "_creationTime": 1774138053189.0796,
+        "_id": "j5705sr495nq7yy3d7twpb1mex83cdsr",
+        "lastScraped": "2026-03-30T21:31:06.000Z",
+        "service": "max",
+        "status": "success"
+    },
+    {
+        "_creationTime": 1774138053315.2239,
+        "_id": "j5797aw1q26yn9b1bp1nj8a40x83dznk",
+        "lastScraped": "2026-03-30T04:43:10Z",
+        "service": "disney",
+        "status": "success"
+    },
+    {
+        "_creationTime": 1774138053611.8281,
+        "_id": "j571nwp8hjzq95jx549v225syx83d405",
+        "lastScraped": "2026-03-30T21:32:37.000Z",
+        "service": "peacock",
+        "status": "success"
+    },
+    {
+        "_creationTime": 1774138053753.4507,
+        "_id": "j5706c926qjcst8fp4p1aa05bh83c4rh",
+        "lastScraped": "2026-03-30T21:36:33.000Z",
+        "service": "paramount",
+        "status": "success"
+    },
+    {
+        "_creationTime": 1774138053910.9944,
+        "_id": "j572afkb4w6sxrw8zw8ct2ck3983c0g6",
+        "lastScraped": "2026-03-30T21:43:39.000Z",
+        "service": "appletv",
+        "status": "success"
+    },
+    {
+        "_creationTime": 1774138054045.8599,
+        "_id": "j57ck18kw63jhwvrmty500evnh83dyvk",
+        "lastScraped": "2026-03-30T21:41:10.000Z",
+        "service": "prime",
+        "status": "success"
+    },
+    {
+        "_creationTime": 1774162316804.3584,
+        "_id": "j57539xs93n4nvtmrdwzeygrkn83cdrf",
+        "lastScraped": "2026-03-22T15:46:21.000Z",
+        "service": "recommendations",
+        "status": "success"
+    }
+]

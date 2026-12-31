@@ -1,0 +1,117 @@
+{
+ "date": "2026-11-20",
+ "title": "Over the Line",
+ "kicker": "Poland · November 20, 2026",
+ "voice": "am_michael",
+ "scenes": [
+  {
+   "id": "open",
+   "lines": [
+    {
+     "text": "Overnight on Friday, Russia launched one of the largest air attacks of the war on Ukraine.",
+     "say": "Overnight on Friday, Russia launched one of the largest air attacks of the war on Ukraine."
+    },
+    {
+     "text": "And this time, three of its weapons came down inside NATO territory.",
+     "say": "And this time, three of its weapons came down inside NATO territory."
+    }
+   ]
+  },
+  {
+   "id": "scale",
+   "lines": [
+    {
+     "text": "Ukraine's president says Russia fired more than 400 drones and over 110 missiles, 27 of them ballistic.",
+     "say": "Ukraine's president says Russia fired more than four hundred drones, and over a hundred and ten missiles. Twenty-seven of them were ballistic."
+    },
+    {
+     "text": "They hit power plants, apartment blocks and three bridges. At least eight civilians were killed.",
+     "say": "They hit power plants, apartment blocks, and three bridges. At least eight civilians were killed."
+    }
+   ]
+  },
+  {
+   "id": "map",
+   "lines": [
+    {
+     "text": "Three objects crossed into southeastern Poland.",
+     "say": "Three objects crossed into southeastern Poland."
+    },
+    {
+     "text": "A Kh-101 cruise missile hit a field near Nowy Lipowiec.",
+     "say": "A K H one-oh-one cruise missile hit a field near Novy Lipovyets."
+    },
+    {
+     "text": "A second missile fell at Rudnik nad Sanem, and a jet-powered drone at Mołodycz.",
+     "say": "A second missile fell at Roodnik nad Sahnem, and a jet-powered drone at Mowoditch."
+    },
+    {
+     "text": "No one was hurt.",
+     "say": "No one was hurt."
+    }
+   ]
+  },
+  {
+   "id": "drills",
+   "lines": [
+    {
+     "text": "Since November 9, troops from 11 countries had been drilling nearby,",
+     "say": "Since November ninth, troops from eleven countries had been drilling nearby,"
+    },
+    {
+     "text": "preparing for a possible post-war mission in Ukraine.",
+     "say": "preparing for a possible post-war mission in Ukraine."
+    },
+    {
+     "text": "Poland's defense minister: the date \"was not chosen by accident.\"",
+     "say": "Poland's defense minister said the date was not chosen by accident."
+    }
+   ]
+  },
+  {
+   "id": "quotes",
+   "lines": [
+    {
+     "text": "Prime Minister Donald Tusk called it \"an intentional provocation.\"",
+     "say": "Prime Minister Donald Tusk called it an intentional provocation."
+    },
+    {
+     "text": "NATO's Mark Rutte called it a \"grave violation\" of Polish airspace.",
+     "say": "NATO's Mark Rutte called it a grave violation of Polish airspace."
+    },
+    {
+     "text": "Moscow had no immediate comment.",
+     "say": "Moscow had no immediate comment."
+    }
+   ]
+  },
+  {
+   "id": "next",
+   "lines": [
+    {
+     "text": "Poland has not invoked NATO's Article 4, as it did in September 2025.",
+     "say": "So far, Poland has not invoked NATO's Article Four, as it did in September twenty twenty-five."
+    },
+    {
+     "text": "Instead it wants more help from Eastern Sentry, NATO's air-defense mission on its eastern flank.",
+     "say": "Instead, it wants more help from Eastern Sentry, NATO's air-defense mission on its eastern flank."
+    },
+    {
+     "text": "Rutte was due in Warsaw on Saturday.",
+     "say": "Rutte was due in Warsaw on Saturday."
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "lines": []
+  }
+ ],
+ "sources": [
+  "AP via PBS NewsHour, Nov 20",
+  "Al Jazeera, Nov 20–21",
+  "Kyiv Independent, Nov 20",
+  "Notes from Poland, Nov 20",
+  "bne IntelliNews via Yahoo, Nov 20"
+ ]
+}

@@ -1,0 +1,922 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		095AB32AFDAC969E2791D875 /* KeyboardShortcutsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99320CEE821A3EF85D47A179 /* KeyboardShortcutsSheet.swift */; platformFilters = (macos, ); };
+		1022C42ECB1990887FD060BB /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BF79030B11D6152A9E40A52 /* Haptics.swift */; platformFilters = (xros, ); };
+		15D4F455EB29546EC070BE3C /* MacScrollAnchor.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2AB08B77510668AC4169351 /* MacScrollAnchor.swift */; platformFilters = (macos, ); };
+		16E7492B63B109C7D4A3035C /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = C044D2D9F6E341409EE8771A /* Haptics.swift */; platformFilters = (macos, ); };
+		23D1D9597F9660731F8AD673 /* PlatformGridBehavior.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CF12FEF8D6891D91A40CC0B /* PlatformGridBehavior.swift */; platformFilters = (xros, ); };
+		2CBD7CE394A1BEC66E53365F /* WorkspaceOpener.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64D258D0FACAE876499DD2F2 /* WorkspaceOpener.swift */; platformFilters = (macos, ); };
+		2E0833F7E0A71F0747FADC1C /* DockBadgeController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C924D068FF616C2080741E5F /* DockBadgeController.swift */; platformFilters = (macos, ); };
+		31EBC7CCB709DC7A9AA97E45 /* PlatformDetailPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37F0227EAB6A7692919BDD3D /* PlatformDetailPresentation.swift */; platformFilters = (xros, ); };
+		387F3FC93C00C116764422F1 /* PlatformGridBehavior.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25C45894A2A5769BF033994D /* PlatformGridBehavior.swift */; platformFilters = (macos, ); };
+		4570C060C3D915EB19055E8C /* WatchTonightTVTopShelf.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4A9BA3B44170DEED88F95A67 /* WatchTonightTVTopShelf.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		489657EED9728B738D26E242 /* PlatformGridBehavior.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD3E15BDE9468265F5BB5A69 /* PlatformGridBehavior.swift */; platformFilters = (ios, ); };
+		5835D8E49E72DD2E4F87E32A /* PlatformToolbarItems.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1117B36D70241F88F69978C6 /* PlatformToolbarItems.swift */; platformFilters = (xros, ); };
+		653EB857B10A6E6566F88547 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 7DB461818C12668F85B461A3 /* AppIcon.icon */; };
+		69D63E1E7E3BD34C4B474BEA /* DebugScreenshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75CEC61BDE9F9E1F1407682B /* DebugScreenshot.swift */; platformFilters = (macos, ); };
+		6CC77CFEE4E7D75E8646812F /* MacArtworkQuickLook.swift in Sources */ = {isa = PBXBuildFile; fileRef = 021BEED9DFDE3B24DC643EDE /* MacArtworkQuickLook.swift */; platformFilters = (macos, ); };
+		6D2A615FF91552EDB482AAD5 /* PlatformLifecycle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D6F5A3C86F1A7D75590D6EE /* PlatformLifecycle.swift */; platformFilters = (ios, ); };
+		70E9E2506401B68A1519C1E9 /* PlatformCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3D552E973E180B300876239 /* PlatformCommands.swift */; platformFilters = (ios, ); };
+		87521A316CC06D2B401E3988 /* StatusFooter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B5D612B91705D4C664F9076 /* StatusFooter.swift */; platformFilters = (macos, ); };
+		8CF5102FCAF70832D4E2DE38 /* PlatformToolbarItems.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4D1701A79D36BAA146B5AA5 /* PlatformToolbarItems.swift */; platformFilters = (ios, ); };
+		92C70BF10BFDB04C4BB9FD67 /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 796424D347E1EBCC4EA9F97F /* Haptics.swift */; platformFilters = (ios, ); };
+		92D277D5366C866D8DE9736F /* WatchTonightKit in Frameworks */ = {isa = PBXBuildFile; productRef = 4C69464CCF0702D3B2648948 /* WatchTonightKit */; };
+		96C626E3EDFA1622F67D0D65 /* MacViewCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2186D317F3FD083CDE8872A /* MacViewCommands.swift */; platformFilters = (macos, ); };
+		9981B05C7AD0B583770619C1 /* PlatformTabViewChrome.swift in Sources */ = {isa = PBXBuildFile; fileRef = D75424C3AA25FAFD38F4BD49 /* PlatformTabViewChrome.swift */; platformFilters = (ios, ); };
+		ADAB6231C61C86637785A9EF /* PlatformTabViewChrome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73A2731CBC1771D34398DD64 /* PlatformTabViewChrome.swift */; platformFilters = (xros, ); };
+		AF4BF5A353E7B945238C97A1 /* MacGridLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E45276B8538DB2885574837 /* MacGridLayout.swift */; platformFilters = (macos, ); };
+		B5A2F9914AC8B761BCF21416 /* MacShowCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04EFD345E1EA2EFF0E4DDBCC /* MacShowCommands.swift */; platformFilters = (macos, ); };
+		B66556E4818B4778DD15FA16 /* MacCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06AF6DA0C11E871E8B7D2772 /* MacCommands.swift */; platformFilters = (macos, ); };
+		BC0B2B9536BFFECED6E80087 /* MacScenes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22450DB358CD8B3938F410B8 /* MacScenes.swift */; platformFilters = (macos, ); };
+		BCA503F39F65C1E07C485901 /* PlatformCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6D9C11E35F4E60F64242C78 /* PlatformCommands.swift */; platformFilters = (xros, ); };
+		C1B9FF3C56EA8B63544712F1 /* DebugWindowRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55A2071898B4962836C20A4A /* DebugWindowRenderer.swift */; platformFilters = (macos, ); };
+		C24BF690787DE7C7449EE92D /* WatchTonightKit in Frameworks */ = {isa = PBXBuildFile; productRef = 7E29EFF787D14AB67A6EEC6E /* WatchTonightKit */; };
+		C4B747FF1253BD3BF2EC7BCD /* PlatformLifecycle.swift in Sources */ = {isa = PBXBuildFile; fileRef = B50960DFDFC58BCDCA546B2E /* PlatformLifecycle.swift */; platformFilters = (xros, ); };
+		CA0AB173A2AE389A870DFFC6 /* WatchTonightKit in Frameworks */ = {isa = PBXBuildFile; productRef = 06B1F8C0C5ED2DD85064C881 /* WatchTonightKit */; };
+		CF6E0FE851F3ECC849B0F6E3 /* PlatformLifecycle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66864D97DE9BFC756698169E /* PlatformLifecycle.swift */; platformFilters = (macos, ); };
+		D08A6DA6F256992C39F4ED41 /* PlatformDetailPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9BD1D7A9E8C9ABBC5FA8DA1 /* PlatformDetailPresentation.swift */; platformFilters = (ios, ); };
+		D0C80BD8CD4704C2572AF11D /* ShowWindowRoot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57229218F23A24AC8371C0E9 /* ShowWindowRoot.swift */; platformFilters = (macos, ); };
+		D89636BCE7E719592B7E05A2 /* PlatformCardChrome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14989AC37F24199ED21C582D /* PlatformCardChrome.swift */; platformFilters = (ios, ); };
+		DAF0518C2F98187530C581F8 /* PlatformTabViewChrome.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDD416E4560D9DB04146C5E6 /* PlatformTabViewChrome.swift */; platformFilters = (macos, ); };
+		E0631AE40E9233D12B03C0E8 /* PlatformCardChrome.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB022AB71FEEBB009C97B112 /* PlatformCardChrome.swift */; platformFilters = (macos, ); };
+		EFD833B55D349229B4A5D5BE /* PlatformDetailPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11AAFF396A548AE2A270AFE5 /* PlatformDetailPresentation.swift */; platformFilters = (macos, ); };
+		F14EC2613AEEE1B3819EA4A0 /* PlatformCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA1EA5F227BCFBD661B2444F /* PlatformCommands.swift */; platformFilters = (macos, ); };
+		FC35FFB141A68D6865676028 /* PlatformCardChrome.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF47CFDE7457248AF77324EF /* PlatformCardChrome.swift */; platformFilters = (xros, ); };
+		FD2F4111BAF6B9E63B11591A /* PlatformToolbarItems.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0E1C2DBE7C2B5ED22B2D243 /* PlatformToolbarItems.swift */; platformFilters = (macos, ); };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		3A1E224922017022E981B6A2 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = EDB6BDF768BB65DB118B43EC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 142F0DB50A278E9F11C60E8E;
+			remoteInfo = WatchTonightTVTopShelf;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		0F4ABC0C26F51F3B75EFEDC5 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				4570C060C3D915EB19055E8C /* WatchTonightTVTopShelf.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		021BEED9DFDE3B24DC643EDE /* MacArtworkQuickLook.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacArtworkQuickLook.swift; sourceTree = "<group>"; };
+		04EFD345E1EA2EFF0E4DDBCC /* MacShowCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacShowCommands.swift; sourceTree = "<group>"; };
+		06AF6DA0C11E871E8B7D2772 /* MacCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacCommands.swift; sourceTree = "<group>"; };
+		1117B36D70241F88F69978C6 /* PlatformToolbarItems.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformToolbarItems.swift; sourceTree = "<group>"; };
+		11AAFF396A548AE2A270AFE5 /* PlatformDetailPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformDetailPresentation.swift; sourceTree = "<group>"; };
+		14989AC37F24199ED21C582D /* PlatformCardChrome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformCardChrome.swift; sourceTree = "<group>"; };
+		22450DB358CD8B3938F410B8 /* MacScenes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacScenes.swift; sourceTree = "<group>"; };
+		25C45894A2A5769BF033994D /* PlatformGridBehavior.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformGridBehavior.swift; sourceTree = "<group>"; };
+		37F0227EAB6A7692919BDD3D /* PlatformDetailPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformDetailPresentation.swift; sourceTree = "<group>"; };
+		4A9BA3B44170DEED88F95A67 /* WatchTonightTVTopShelf.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = WatchTonightTVTopShelf.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		4B5D612B91705D4C664F9076 /* StatusFooter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusFooter.swift; sourceTree = "<group>"; };
+		4D6F5A3C86F1A7D75590D6EE /* PlatformLifecycle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformLifecycle.swift; sourceTree = "<group>"; };
+		55A2071898B4962836C20A4A /* DebugWindowRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugWindowRenderer.swift; sourceTree = "<group>"; };
+		57229218F23A24AC8371C0E9 /* ShowWindowRoot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShowWindowRoot.swift; sourceTree = "<group>"; };
+		64D258D0FACAE876499DD2F2 /* WorkspaceOpener.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceOpener.swift; sourceTree = "<group>"; };
+		66864D97DE9BFC756698169E /* PlatformLifecycle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformLifecycle.swift; sourceTree = "<group>"; };
+		6CD6E6B25D27F0AFEE4671F1 /* WatchTonightTV.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = WatchTonightTV.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		73A2731CBC1771D34398DD64 /* PlatformTabViewChrome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformTabViewChrome.swift; sourceTree = "<group>"; };
+		75CEC61BDE9F9E1F1407682B /* DebugScreenshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugScreenshot.swift; sourceTree = "<group>"; };
+		796424D347E1EBCC4EA9F97F /* Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
+		7BF79030B11D6152A9E40A52 /* Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
+		7DB461818C12668F85B461A3 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder; name = AppIcon.icon; path = WatchTonight/Resources/AppIcon.icon; sourceTree = SOURCE_ROOT; };
+		7E45276B8538DB2885574837 /* MacGridLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacGridLayout.swift; sourceTree = "<group>"; };
+		814A58B2BB9E5256DFCECBCE /* WatchTonightKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = WatchTonightKit; path = Packages/WatchTonightKit; sourceTree = SOURCE_ROOT; };
+		8CF12FEF8D6891D91A40CC0B /* PlatformGridBehavior.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformGridBehavior.swift; sourceTree = "<group>"; };
+		92EE9140B450A8C4E119D0AC /* WatchTonight.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = WatchTonight.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		99320CEE821A3EF85D47A179 /* KeyboardShortcutsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardShortcutsSheet.swift; sourceTree = "<group>"; };
+		B50960DFDFC58BCDCA546B2E /* PlatformLifecycle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformLifecycle.swift; sourceTree = "<group>"; };
+		BB022AB71FEEBB009C97B112 /* PlatformCardChrome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformCardChrome.swift; sourceTree = "<group>"; };
+		BDD416E4560D9DB04146C5E6 /* PlatformTabViewChrome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformTabViewChrome.swift; sourceTree = "<group>"; };
+		C044D2D9F6E341409EE8771A /* Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
+		C2186D317F3FD083CDE8872A /* MacViewCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacViewCommands.swift; sourceTree = "<group>"; };
+		C924D068FF616C2080741E5F /* DockBadgeController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockBadgeController.swift; sourceTree = "<group>"; };
+		C9BD1D7A9E8C9ABBC5FA8DA1 /* PlatformDetailPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformDetailPresentation.swift; sourceTree = "<group>"; };
+		CA1EA5F227BCFBD661B2444F /* PlatformCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformCommands.swift; sourceTree = "<group>"; };
+		CF47CFDE7457248AF77324EF /* PlatformCardChrome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformCardChrome.swift; sourceTree = "<group>"; };
+		D4D1701A79D36BAA146B5AA5 /* PlatformToolbarItems.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformToolbarItems.swift; sourceTree = "<group>"; };
+		D6D9C11E35F4E60F64242C78 /* PlatformCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformCommands.swift; sourceTree = "<group>"; };
+		D75424C3AA25FAFD38F4BD49 /* PlatformTabViewChrome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformTabViewChrome.swift; sourceTree = "<group>"; };
+		DD3E15BDE9468265F5BB5A69 /* PlatformGridBehavior.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformGridBehavior.swift; sourceTree = "<group>"; };
+		E2AB08B77510668AC4169351 /* MacScrollAnchor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacScrollAnchor.swift; sourceTree = "<group>"; };
+		E3D552E973E180B300876239 /* PlatformCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformCommands.swift; sourceTree = "<group>"; };
+		F0E1C2DBE7C2B5ED22B2D243 /* PlatformToolbarItems.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformToolbarItems.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		DF037DB26C0763BC6C3ED74A /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Platform/iOS,
+				Platform/iOS/Haptics.swift,
+				Platform/iOS/PlatformCardChrome.swift,
+				Platform/iOS/PlatformCommands.swift,
+				Platform/iOS/PlatformDetailPresentation.swift,
+				Platform/iOS/PlatformGridBehavior.swift,
+				Platform/iOS/PlatformLifecycle.swift,
+				Platform/iOS/PlatformTabViewChrome.swift,
+				Platform/iOS/PlatformToolbarItems.swift,
+				Platform/macOS,
+				Platform/macOS/DebugScreenshot.swift,
+				Platform/macOS/DebugWindowRenderer.swift,
+				Platform/macOS/DockBadgeController.swift,
+				Platform/macOS/Haptics.swift,
+				Platform/macOS/KeyboardShortcutsSheet.swift,
+				Platform/macOS/MacArtworkQuickLook.swift,
+				Platform/macOS/MacCommands.swift,
+				Platform/macOS/MacGridLayout.swift,
+				Platform/macOS/MacScenes.swift,
+				Platform/macOS/MacScrollAnchor.swift,
+				Platform/macOS/MacShowCommands.swift,
+				Platform/macOS/MacViewCommands.swift,
+				Platform/macOS/PlatformCardChrome.swift,
+				Platform/macOS/PlatformCommands.swift,
+				Platform/macOS/PlatformDetailPresentation.swift,
+				Platform/macOS/PlatformGridBehavior.swift,
+				Platform/macOS/PlatformLifecycle.swift,
+				Platform/macOS/PlatformTabViewChrome.swift,
+				Platform/macOS/PlatformToolbarItems.swift,
+				Platform/macOS/ShowWindowRoot.swift,
+				Platform/macOS/StatusFooter.swift,
+				Platform/macOS/WorkspaceOpener.swift,
+				Platform/visionOS,
+				Platform/visionOS/Haptics.swift,
+				Platform/visionOS/PlatformCardChrome.swift,
+				Platform/visionOS/PlatformCommands.swift,
+				Platform/visionOS/PlatformDetailPresentation.swift,
+				Platform/visionOS/PlatformGridBehavior.swift,
+				Platform/visionOS/PlatformLifecycle.swift,
+				Platform/visionOS/PlatformTabViewChrome.swift,
+				Platform/visionOS/PlatformToolbarItems.swift,
+				Resources/AppIcon.icon/Assets,
+				Resources/AppIcon.icon/Assets/back.png,
+				Resources/AppIcon.icon/Assets/clawd.svg,
+				Resources/AppIcon.icon/Assets/set.svg,
+				Resources/AppIcon.icon/icon.json,
+				Resources/Info.plist,
+			);
+			target = 79F94D01D6B02033E6FA1939 /* WatchTonight */;
+		};
+		EA7F2EEB581C1522904C7514 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 142F0DB50A278E9F11C60E8E /* WatchTonightTVTopShelf */;
+		};
+		F248C27D04C1696C1AACAC00 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = C7A891B0ABEA20D31982A101 /* WatchTonightTV */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		4C9551495C8B5EA49708B8B2 /* WatchTonightTV */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				F248C27D04C1696C1AACAC00 /* PBXFileSystemSynchronizedBuildFileExceptionSet */,
+			);
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = WatchTonightTV;
+			sourceTree = "<group>";
+		};
+		9988E5A5C81261D9DD9B71DB /* WatchTonight */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				DF037DB26C0763BC6C3ED74A /* PBXFileSystemSynchronizedBuildFileExceptionSet */,
+			);
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = WatchTonight;
+			sourceTree = "<group>";
+		};
+		B64628CB1E8E9FF028BFFD72 /* WatchTonightTVTopShelf */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				EA7F2EEB581C1522904C7514 /* PBXFileSystemSynchronizedBuildFileExceptionSet */,
+			);
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = WatchTonightTVTopShelf;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		36774BBD5C810418FA3F1ABE /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C24BF690787DE7C7449EE92D /* WatchTonightKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BC1F42CB7120F8EE4AFF10E6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CA0AB173A2AE389A870DFFC6 /* WatchTonightKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E8C5ACDE060C82978329D133 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				92D277D5366C866D8DE9736F /* WatchTonightKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1E3FF3003BC335209EF187A7 /* Platform */ = {
+			isa = PBXGroup;
+			children = (
+				BCE89E3397F54184B6005790 /* iOS */,
+				B16361A36750BB43F3B9F413 /* macOS */,
+				815DF4D8786CA08AD4E449A5 /* visionOS */,
+			);
+			path = Platform;
+			sourceTree = "<group>";
+		};
+		2FD645577CB40B2B114E5F3C /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				814A58B2BB9E5256DFCECBCE /* WatchTonightKit */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+		381A8645DA87D3EBD2744153 /* WatchTonight */ = {
+			isa = PBXGroup;
+			children = (
+				1E3FF3003BC335209EF187A7 /* Platform */,
+				3863F0796D307539308ADE5B /* Resources */,
+			);
+			path = WatchTonight;
+			sourceTree = "<group>";
+		};
+		3863F0796D307539308ADE5B /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				7DB461818C12668F85B461A3 /* AppIcon.icon */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		60657C1CB8DD4A5E2AEC8D1D = {
+			isa = PBXGroup;
+			children = (
+				2FD645577CB40B2B114E5F3C /* Packages */,
+				9988E5A5C81261D9DD9B71DB /* WatchTonight */,
+				381A8645DA87D3EBD2744153 /* WatchTonight */,
+				4C9551495C8B5EA49708B8B2 /* WatchTonightTV */,
+				B64628CB1E8E9FF028BFFD72 /* WatchTonightTVTopShelf */,
+				9780E7C42E2CE620229BAD03 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		815DF4D8786CA08AD4E449A5 /* visionOS */ = {
+			isa = PBXGroup;
+			children = (
+				7BF79030B11D6152A9E40A52 /* Haptics.swift */,
+				CF47CFDE7457248AF77324EF /* PlatformCardChrome.swift */,
+				D6D9C11E35F4E60F64242C78 /* PlatformCommands.swift */,
+				37F0227EAB6A7692919BDD3D /* PlatformDetailPresentation.swift */,
+				8CF12FEF8D6891D91A40CC0B /* PlatformGridBehavior.swift */,
+				B50960DFDFC58BCDCA546B2E /* PlatformLifecycle.swift */,
+				73A2731CBC1771D34398DD64 /* PlatformTabViewChrome.swift */,
+				1117B36D70241F88F69978C6 /* PlatformToolbarItems.swift */,
+			);
+			path = visionOS;
+			sourceTree = "<group>";
+		};
+		9780E7C42E2CE620229BAD03 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				92EE9140B450A8C4E119D0AC /* WatchTonight.app */,
+				6CD6E6B25D27F0AFEE4671F1 /* WatchTonightTV.app */,
+				4A9BA3B44170DEED88F95A67 /* WatchTonightTVTopShelf.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		B16361A36750BB43F3B9F413 /* macOS */ = {
+			isa = PBXGroup;
+			children = (
+				75CEC61BDE9F9E1F1407682B /* DebugScreenshot.swift */,
+				55A2071898B4962836C20A4A /* DebugWindowRenderer.swift */,
+				C924D068FF616C2080741E5F /* DockBadgeController.swift */,
+				C044D2D9F6E341409EE8771A /* Haptics.swift */,
+				99320CEE821A3EF85D47A179 /* KeyboardShortcutsSheet.swift */,
+				021BEED9DFDE3B24DC643EDE /* MacArtworkQuickLook.swift */,
+				06AF6DA0C11E871E8B7D2772 /* MacCommands.swift */,
+				7E45276B8538DB2885574837 /* MacGridLayout.swift */,
+				22450DB358CD8B3938F410B8 /* MacScenes.swift */,
+				E2AB08B77510668AC4169351 /* MacScrollAnchor.swift */,
+				04EFD345E1EA2EFF0E4DDBCC /* MacShowCommands.swift */,
+				C2186D317F3FD083CDE8872A /* MacViewCommands.swift */,
+				BB022AB71FEEBB009C97B112 /* PlatformCardChrome.swift */,
+				CA1EA5F227BCFBD661B2444F /* PlatformCommands.swift */,
+				11AAFF396A548AE2A270AFE5 /* PlatformDetailPresentation.swift */,
+				25C45894A2A5769BF033994D /* PlatformGridBehavior.swift */,
+				66864D97DE9BFC756698169E /* PlatformLifecycle.swift */,
+				BDD416E4560D9DB04146C5E6 /* PlatformTabViewChrome.swift */,
+				F0E1C2DBE7C2B5ED22B2D243 /* PlatformToolbarItems.swift */,
+				57229218F23A24AC8371C0E9 /* ShowWindowRoot.swift */,
+				4B5D612B91705D4C664F9076 /* StatusFooter.swift */,
+				64D258D0FACAE876499DD2F2 /* WorkspaceOpener.swift */,
+			);
+			path = macOS;
+			sourceTree = "<group>";
+		};
+		BCE89E3397F54184B6005790 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				796424D347E1EBCC4EA9F97F /* Haptics.swift */,
+				14989AC37F24199ED21C582D /* PlatformCardChrome.swift */,
+				E3D552E973E180B300876239 /* PlatformCommands.swift */,
+				C9BD1D7A9E8C9ABBC5FA8DA1 /* PlatformDetailPresentation.swift */,
+				DD3E15BDE9468265F5BB5A69 /* PlatformGridBehavior.swift */,
+				4D6F5A3C86F1A7D75590D6EE /* PlatformLifecycle.swift */,
+				D75424C3AA25FAFD38F4BD49 /* PlatformTabViewChrome.swift */,
+				D4D1701A79D36BAA146B5AA5 /* PlatformToolbarItems.swift */,
+			);
+			path = iOS;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		142F0DB50A278E9F11C60E8E /* WatchTonightTVTopShelf */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7FE2C6A30B4FD36F67F451B1 /* Build configuration list for PBXNativeTarget "WatchTonightTVTopShelf" */;
+			buildPhases = (
+				F554FE8D2302E8D3D705F35A /* Sources */,
+				10A3A9967BBFE6FEAA2DFBBE /* Resources */,
+				36774BBD5C810418FA3F1ABE /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				B64628CB1E8E9FF028BFFD72 /* WatchTonightTVTopShelf */,
+			);
+			name = WatchTonightTVTopShelf;
+			packageProductDependencies = (
+				7E29EFF787D14AB67A6EEC6E /* WatchTonightKit */,
+			);
+			productName = WatchTonightTVTopShelf;
+			productReference = 4A9BA3B44170DEED88F95A67 /* WatchTonightTVTopShelf.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		79F94D01D6B02033E6FA1939 /* WatchTonight */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 71CA6A222286A06392A6DDC8 /* Build configuration list for PBXNativeTarget "WatchTonight" */;
+			buildPhases = (
+				EF094B153B93399FE1388D00 /* Sources */,
+				1E809EA40332246C2DF3A826 /* Resources */,
+				E8C5ACDE060C82978329D133 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				9988E5A5C81261D9DD9B71DB /* WatchTonight */,
+			);
+			name = WatchTonight;
+			packageProductDependencies = (
+				4C69464CCF0702D3B2648948 /* WatchTonightKit */,
+			);
+			productName = WatchTonight;
+			productReference = 92EE9140B450A8C4E119D0AC /* WatchTonight.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C7A891B0ABEA20D31982A101 /* WatchTonightTV */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 949F62A6C9B23632866A9F0C /* Build configuration list for PBXNativeTarget "WatchTonightTV" */;
+			buildPhases = (
+				2E57B244D560EDA4AB90F5B5 /* Sources */,
+				6E736D1C1466603E848A414F /* Resources */,
+				BC1F42CB7120F8EE4AFF10E6 /* Frameworks */,
+				0F4ABC0C26F51F3B75EFEDC5 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				CC8C871D82B81F0F7966161C /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				4C9551495C8B5EA49708B8B2 /* WatchTonightTV */,
+			);
+			name = WatchTonightTV;
+			packageProductDependencies = (
+				06B1F8C0C5ED2DD85064C881 /* WatchTonightKit */,
+			);
+			productName = WatchTonightTV;
+			productReference = 6CD6E6B25D27F0AFEE4671F1 /* WatchTonightTV.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		EDB6BDF768BB65DB118B43EC /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2640;
+				TargetAttributes = {
+					142F0DB50A278E9F11C60E8E = {
+						DevelopmentTeam = YOURTEAMID;
+						ProvisioningStyle = Automatic;
+					};
+					79F94D01D6B02033E6FA1939 = {
+						DevelopmentTeam = YOURTEAMID;
+						ProvisioningStyle = Automatic;
+					};
+					C7A891B0ABEA20D31982A101 = {
+						DevelopmentTeam = YOURTEAMID;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = BF30C50F876ED3B86D265896 /* Build configuration list for PBXProject "WatchTonight" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 60657C1CB8DD4A5E2AEC8D1D;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				01EE4F72B249DE2DD791B2C9 /* XCLocalSwiftPackageReference "Packages/WatchTonightKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 9780E7C42E2CE620229BAD03 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				79F94D01D6B02033E6FA1939 /* WatchTonight */,
+				C7A891B0ABEA20D31982A101 /* WatchTonightTV */,
+				142F0DB50A278E9F11C60E8E /* WatchTonightTVTopShelf */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		10A3A9967BBFE6FEAA2DFBBE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1E809EA40332246C2DF3A826 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				653EB857B10A6E6566F88547 /* AppIcon.icon in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6E736D1C1466603E848A414F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2E57B244D560EDA4AB90F5B5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EF094B153B93399FE1388D00 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				69D63E1E7E3BD34C4B474BEA /* DebugScreenshot.swift in Sources */,
+				C1B9FF3C56EA8B63544712F1 /* DebugWindowRenderer.swift in Sources */,
+				2E0833F7E0A71F0747FADC1C /* DockBadgeController.swift in Sources */,
+				92C70BF10BFDB04C4BB9FD67 /* Haptics.swift in Sources */,
+				16E7492B63B109C7D4A3035C /* Haptics.swift in Sources */,
+				1022C42ECB1990887FD060BB /* Haptics.swift in Sources */,
+				095AB32AFDAC969E2791D875 /* KeyboardShortcutsSheet.swift in Sources */,
+				6CC77CFEE4E7D75E8646812F /* MacArtworkQuickLook.swift in Sources */,
+				B66556E4818B4778DD15FA16 /* MacCommands.swift in Sources */,
+				AF4BF5A353E7B945238C97A1 /* MacGridLayout.swift in Sources */,
+				BC0B2B9536BFFECED6E80087 /* MacScenes.swift in Sources */,
+				15D4F455EB29546EC070BE3C /* MacScrollAnchor.swift in Sources */,
+				B5A2F9914AC8B761BCF21416 /* MacShowCommands.swift in Sources */,
+				96C626E3EDFA1622F67D0D65 /* MacViewCommands.swift in Sources */,
+				D89636BCE7E719592B7E05A2 /* PlatformCardChrome.swift in Sources */,
+				E0631AE40E9233D12B03C0E8 /* PlatformCardChrome.swift in Sources */,
+				FC35FFB141A68D6865676028 /* PlatformCardChrome.swift in Sources */,
+				70E9E2506401B68A1519C1E9 /* PlatformCommands.swift in Sources */,
+				F14EC2613AEEE1B3819EA4A0 /* PlatformCommands.swift in Sources */,
+				BCA503F39F65C1E07C485901 /* PlatformCommands.swift in Sources */,
+				D08A6DA6F256992C39F4ED41 /* PlatformDetailPresentation.swift in Sources */,
+				EFD833B55D349229B4A5D5BE /* PlatformDetailPresentation.swift in Sources */,
+				31EBC7CCB709DC7A9AA97E45 /* PlatformDetailPresentation.swift in Sources */,
+				489657EED9728B738D26E242 /* PlatformGridBehavior.swift in Sources */,
+				387F3FC93C00C116764422F1 /* PlatformGridBehavior.swift in Sources */,
+				23D1D9597F9660731F8AD673 /* PlatformGridBehavior.swift in Sources */,
+				6D2A615FF91552EDB482AAD5 /* PlatformLifecycle.swift in Sources */,
+				CF6E0FE851F3ECC849B0F6E3 /* PlatformLifecycle.swift in Sources */,
+				C4B747FF1253BD3BF2EC7BCD /* PlatformLifecycle.swift in Sources */,
+				9981B05C7AD0B583770619C1 /* PlatformTabViewChrome.swift in Sources */,
+				DAF0518C2F98187530C581F8 /* PlatformTabViewChrome.swift in Sources */,
+				ADAB6231C61C86637785A9EF /* PlatformTabViewChrome.swift in Sources */,
+				8CF5102FCAF70832D4E2DE38 /* PlatformToolbarItems.swift in Sources */,
+				FD2F4111BAF6B9E63B11591A /* PlatformToolbarItems.swift in Sources */,
+				5835D8E49E72DD2E4F87E32A /* PlatformToolbarItems.swift in Sources */,
+				D0C80BD8CD4704C2572AF11D /* ShowWindowRoot.swift in Sources */,
+				87521A316CC06D2B401E3988 /* StatusFooter.swift in Sources */,
+				2CBD7CE394A1BEC66E53365F /* WorkspaceOpener.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F554FE8D2302E8D3D705F35A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		CC8C871D82B81F0F7966161C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 142F0DB50A278E9F11C60E8E /* WatchTonightTVTopShelf */;
+			targetProxy = 3A1E224922017022E981B6A2 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		041A3661D7B65C0A830BE8F5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = WatchTonightTVTopShelf/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.WatchTonight.TopShelf;
+				SDKROOT = appletvos;
+				SKIP_INSTALL = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = Release;
+		};
+		11D8A35543776D08E1DE8F0B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = YOURTEAMID;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 2.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TVOS_DEPLOYMENT_TARGET = 26.0;
+				XROS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Debug;
+		};
+		3DDD5986BFF75CD8DD04C23F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				INFOPLIST_FILE = WatchTonightTV/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.WatchTonight;
+				PRODUCT_NAME = WatchTonight;
+				SDKROOT = appletvos;
+				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = Release;
+		};
+		482F57B31DE4C262E7926A5E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = WatchTonight/Resources/WatchTonight.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[config=Debug]" = WatchTonight/Resources/WatchTonight.debug.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = WatchTonight/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.WatchTonight;
+				PRODUCT_NAME = WatchTonight;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator xros xrsimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+			};
+			name = Debug;
+		};
+		6677B5053A682CA3A30A5295 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = YOURTEAMID;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 2.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TVOS_DEPLOYMENT_TARGET = 26.0;
+				XROS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Release;
+		};
+		6AB68FF9EEFAE145D04EF0D8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = WatchTonightTVTopShelf/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.WatchTonight.TopShelf;
+				SDKROOT = appletvos;
+				SKIP_INSTALL = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = Debug;
+		};
+		A384EDDA9F05D8B2D182265F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				INFOPLIST_FILE = WatchTonightTV/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.WatchTonight;
+				PRODUCT_NAME = WatchTonight;
+				SDKROOT = appletvos;
+				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = Debug;
+		};
+		E9C855C441FC22F533A7AFFD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = WatchTonight/Resources/WatchTonight.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[config=Debug]" = WatchTonight/Resources/WatchTonight.debug.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = WatchTonight/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.WatchTonight;
+				PRODUCT_NAME = WatchTonight;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator xros xrsimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		71CA6A222286A06392A6DDC8 /* Build configuration list for PBXNativeTarget "WatchTonight" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				482F57B31DE4C262E7926A5E /* Debug */,
+				E9C855C441FC22F533A7AFFD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		7FE2C6A30B4FD36F67F451B1 /* Build configuration list for PBXNativeTarget "WatchTonightTVTopShelf" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6AB68FF9EEFAE145D04EF0D8 /* Debug */,
+				041A3661D7B65C0A830BE8F5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		949F62A6C9B23632866A9F0C /* Build configuration list for PBXNativeTarget "WatchTonightTV" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A384EDDA9F05D8B2D182265F /* Debug */,
+				3DDD5986BFF75CD8DD04C23F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		BF30C50F876ED3B86D265896 /* Build configuration list for PBXProject "WatchTonight" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				11D8A35543776D08E1DE8F0B /* Debug */,
+				6677B5053A682CA3A30A5295 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		01EE4F72B249DE2DD791B2C9 /* XCLocalSwiftPackageReference "Packages/WatchTonightKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/WatchTonightKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		06B1F8C0C5ED2DD85064C881 /* WatchTonightKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = WatchTonightKit;
+		};
+		4C69464CCF0702D3B2648948 /* WatchTonightKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = WatchTonightKit;
+		};
+		7E29EFF787D14AB67A6EEC6E /* WatchTonightKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = WatchTonightKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = EDB6BDF768BB65DB118B43EC /* Project object */;
+}

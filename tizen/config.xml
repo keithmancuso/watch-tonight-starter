@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets" id="http://example.com/WatchTonight" version="1.1.51" viewmodes="maximized">
+    <access origin="*" subdomains="true"/>
+    <tizen:application id="WTnight001.WatchTonight" package="WTnight001" required_version="2.4"/>
+    <tizen:service id="WTnight001.Watcher" on-boot="false" auto-restart="true">
+        <tizen:content src="service/index.js"/>
+        <tizen:name>Watch Tonight Home</tizen:name>
+        <tizen:description>Returns from streaming apps while respecting Art Mode</tizen:description>
+    </tizen:service>
+    <tizen:metadata key="http://samsung.com/tv/metadata/allow.bgservice" value="true"/>
+    <content src="index.html"/>
+    <feature name="http://tizen.org/feature/screen.size.normal.1080.1920"/>
+    <icon src="icon.png"/>
+    <name>Watch Tonight</name>
+    <tizen:privilege name="http://tizen.org/privilege/application.launch"/>
+    <tizen:privilege name="http://tizen.org/privilege/application.info"/>
+    <tizen:privilege name="http://tizen.org/privilege/internet"/>
+    <tizen:privilege name="http://tizen.org/privilege/tv.window"/>
+    <tizen:privilege name="http://tizen.org/privilege/tv.inputdevice"/>
+    <tizen:privilege name="http://developer.samsung.com/privilege/network.public"/>
+    <tizen:profile name="tv-samsung"/>
+    <tizen:setting screen-orientation="landscape" context-menu="disable" background-support="enable" encryption="disable" install-location="auto" hwkey-event="enable"/>
+</widget>

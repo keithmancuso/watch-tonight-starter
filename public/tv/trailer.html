@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Trailer</title>
+<!-- The Samsung TV app's trailer player (tizen/js/trailers.js) puts this page in an iframe. YouTube refuses to play inside
+     a page with no web address (error 153), and an app on the TV has none, so the YouTube player sits here instead.
+     The remote's keys stay with the app, which sends commands: {cmd: 'load'|'play'|'pause'|'seek'|'stop', ...}.
+     This page answers with {wt: 'trailer', event, ...}. -->
+<style>html, body, #yt { margin: 0; width: 100%; height: 100%; border: 0; overflow: hidden; background: #000; }</style>
+</head>
+<body>
+<div id="yt"></div>
+<script>
+(function () {
+  var player = null, ready = false, wanted = null, from = 0, startedAt = 0, playedOnce = false, muted = false, tick = null, slow = null;
+  function say(event, more) {
+    var m = { wt: 'trailer', event: event, id: wanted, after: Date.now() - startedAt };
+    for (var k in more || {}) m[k] = more[k];
+    parent.postMessage(m, '*');     // the TV app is a local file, so it has no origin to name
+  }
+  function start(id) {
+    wanted = id; startedAt = Date.now(); playedOnce = false;
+    if (muted) { muted = false; player.unMute(); }
+    player.loadVideoById(from ? { videoId: id, startSeconds: from } : id);
+    waitForSound();
+  }
+  // If the browser won't start it with sound, start it without and say so.
+  function waitForSound() {
+    clearTimeout(slow);
+    slow = setTimeout(function () {
+      var s = player.getPlayerState();
+      if (playedOnce || (s !== -1 && s !== 5 && s !== 2)) return;
+      muted = true;
+      player.mute(); player.playVideo();
+      say('muted');
+    }, 5000);
+  }
+  // No captions, as with the News video. YouTube loads them a moment after the video starts, so ask more than once.
+  function noCaptions() {
+    [0, 500, 1500, 3000].forEach(function (ms) { setTimeout(function () { try { player.unloadModule('captions'); } catch (e) { /* none loaded */ } }, ms); });
+  }
+  function progress() {
+    say('time', { at: player.getCurrentTime() || 0, length: player.getDuration() || 0, quality: player.getPlaybackQuality && player.getPlaybackQuality(), muted: player.isMuted() });
+  }
+  window.onYouTubeIframeAPIReady = function () {
+    player = new YT.Player('yt', {
+      width: '100%', height: '100%',
+      playerVars: { autoplay: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, playsinline: 1, iv_load_policy: 3, origin: location.origin },
+      events: {
+        onReady: function () { ready = true; say('ready'); if (wanted) start(wanted); },
+        onStateChange: function (e) {
+          if (e.data === 1) { playedOnce = true; noCaptions(); }
+          say('state', { state: e.data });
+          clearInterval(tick);
+          if (e.data === 1) { progress(); tick = setInterval(progress, 1000); }
+        },
+        onError: function (e) { clearTimeout(slow); say('error', { code: e.data }); },
+        onAutoplayBlocked: function () { say('blocked'); }
+      }
+    });
+  };
+  window.addEventListener('message', function (e) {
+    var m = e.data || {};
+    if (e.source !== parent || m.to !== 'trailer') return;
+    if (m.cmd === 'load' && /^[\w-]{11}$/.test(m.id)) { from = +m.start || 0; if (ready) start(m.id); else wanted = m.id; return; }
+    if (!ready) return;
+    if (m.cmd === 'play') player.playVideo();
+    if (m.cmd === 'pause') { clearTimeout(slow); player.pauseVideo(); }
+    if (m.cmd === 'stop') { clearTimeout(slow); player.stopVideo(); }
+    if (m.cmd === 'seek') {
+      player.seekTo(Math.max(0, Math.min((player.getCurrentTime() || 0) + m.by, (player.getDuration() || 1) - 1)), true);
+      progress();
+    }
+  });
+  var first = /[?&]v=([\w-]{11})(?:&|$)/.exec(location.search);
+  if (first) { wanted = first[1]; from = +(/[?&]t=(\d+)/.exec(location.search) || [])[1] || 0; }
+  startedAt = Date.now();
+  var s = document.createElement('script');
+  s.src = 'https://www.youtube.com/iframe_api';
+  s.onerror = function () { say('error', { code: 'offline' }); };
+  document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>

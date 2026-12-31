@@ -1,0 +1,6 @@
+data: {"type":"start"}
+
+data: {"type":"error","errorText":"model: claude-sonnet-4-20250514"}
+
+data: [DONE]
+

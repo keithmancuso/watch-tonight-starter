@@ -1,0 +1,12 @@
+{
+  "name": "news-video",
+  "private": true,
+  "type": "module",
+  "description": "Daily narrated Top Story video for the News tab (see .claude/skills/news-video/SKILL.md)",
+  "dependencies": {
+    "d3-geo": "3.1.1",
+    "lucide-static": "1.97.0",
+    "topojson-client": "3.1.0",
+    "world-atlas": "2.0.2"
+  }
+}

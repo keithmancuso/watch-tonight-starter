@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# curl for the Watch Tonight server: adds its address and the API key, so neither has to be written into a command.
+#   scripts/wt-curl /shows
+#   scripts/wt-curl /update-shows -X POST -H "Content-Type: application/json" -d '{"patches":[...]}'
+# The key is $WT_API_KEY, or ~/.watch-tonight/api-key on the Mac mini. Cloud sessions can have neither: there the
+# environment's network secret adds the header. Never use this for any other address. A refused call exits 22.
+set -euo pipefail
+PATH_=$1; shift
+[[ "$PATH_" == /* ]] || { echo "usage: wt-curl /path [curl options]" >&2; exit 2; }
+KEY=${WT_API_KEY:-$(cat "$HOME/.watch-tonight/api-key" 2>/dev/null || true)}
+# Through a config file descriptor, not an argument, so the key doesn't show in the process list.
+exec curl -sS --fail-with-body --config <([ -z "$KEY" ] || printf 'header = "Authorization: Bearer %s"\n' "$KEY") \
+  "$@" "${WT_API:-https://your-deployment.convex.site}$PATH_"

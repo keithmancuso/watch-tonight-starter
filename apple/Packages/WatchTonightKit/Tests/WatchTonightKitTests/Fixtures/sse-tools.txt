@@ -1,0 +1,30 @@
+data: {"type":"start"}
+
+data: {"type":"start-step"}
+
+data: {"type":"tool-input-start","toolCallId":"toolu_01PnPc5PGxesXpasVYsx9t7Z","toolName":"list_shows"}
+
+data: {"type":"tool-input-delta","toolCallId":"toolu_01PnPc5PGxesXpasVYsx9t7Z","inputTextDelta":"{\"status\": \"watching"}
+
+data: {"type":"tool-input-delta","toolCallId":"toolu_01PnPc5PGxesXpasVYsx9t7Z","inputTextDelta":"\"}"}
+
+data: {"type":"tool-input-available","toolCallId":"toolu_01PnPc5PGxesXpasVYsx9t7Z","toolName":"list_shows","input":{"status":"watching"},"providerMetadata":{"anthropic":{"caller":{"type":"direct"}}}}
+
+data: {"type":"tool-output-available","toolCallId":"toolu_01PnPc5PGxesXpasVYsx9t7Z","output":[{"title":"Hijack","service":"appletv","status":"watching","progress":"S2 E7","watcher":"alex","isStarred":false,"hasNewEpisodes":false},{"title":"The Greatest Average American","service":"disney","status":"watching","progress":"S1 E3","watcher":"alex","isStarred":false,"hasNewEpisodes":false},{"title":"The Lowdown","service":"disney","status":"watching","progress":"S1 E5","watcher":"alex","isStarred":false,"hasNewEpisodes":true},{"title":"Schitt's Creek","service":"disney","status":"watching","progress":"S3 E13","watcher":"together","isStarred":false,"hasNewEpisodes":false},{"title":"Black Mirror","service":"netflix","status":"watching","progress":"S7 E2","watcher":"together","isStarred":false,"hasNewEpisodes":false},{"title":"Elsbeth","service":"paramount","status":"watching","progress":"S2 E12","watcher":"alex","isStarred":false,"hasNewEpisodes":false},{"title":"Evil","service":"paramount","status":"watching","progress":"S4 E1","watcher":"alex","isStarred":false,"hasNewEpisodes":false},{"title":"Matlock","service":"paramount","status":"watching","progress":"S1 E7","watcher":"alex","isStarred":false,"hasNewEpisodes":false},{"title":"Survivor","service":"paramount","status":"watching","progress":"S49 E8","watcher":"alex","isStarred":false,"hasNewEpisodes":false},{"title":"Scavengers Reign","service":"max","status":"watching","progress":"S1 E7","watcher":"together","isStarred":false,"hasNewEpisodes":false},{"title":"Pantheon","service":"netflix","status":"watching","progress":"S2 E1","watcher":"together","isStarred":false,"hasNewEpisodes":false},{"title":"For All Mankind","service":"appletv","status":"watching","progress":"S4 E7","watcher":"alex","isStarred":false,"hasNewEpisodes":false},{"title":"Beef","service":"netflix","status":"watching","progress":"S2 E2","watcher":"alex","isStarred":false,"hasNewEpisodes":true},{"title":"Silo","service":"appletv","status":"watching","progress":"S3 E5","watcher":"together","isStarred":false,"hasNewEpisodes":false},{"title":"Big Mistakes","service":"netflix","status":"watching","progress":"S1 E7","watcher":"alex","isStarred":false,"hasNewEpisodes":false},{"title":"Bookish","service":"prime","status":"watching","progress":"RT: 100%","watcher":"together","isStarred":false,"hasNewEpisodes":false},{"title":"Legends","service":"netflix","status":"watching","progress":"S1 E5","watcher":"together","isStarred":false,"hasNewEpisodes":false},{"title":"This Is a Gardening Show","service":"netflix","status":"watching","progress":"S1 E4","watcher":"alex","isStarred":false,"hasNewEpisodes":false},{"title":"Rivals","service":"disney","status":"watching","progress":"S1 E3","watcher":"together","isStarred":false,"hasNewEpisodes":false},{"title":"Maximum Pleasure Guaranteed","service":"appletv","status":"watching","progress":"S1 E5","watcher":"together","isStarred":false,"hasNewEpisodes":false},{"title":"Deli Boys","service":"disney","status":"watching","progress":"S1 E6","watcher":"together","isStarred":false,"hasNewEpisodes":true},{"title":"Sugar","service":"appletv","status":"watching","progress":"S2 E4","watcher":"riley","isStarred":false,"hasNewEpisodes":false},{"title":"Tom Clancy's Jack Ryan","service":"prime","status":"watching","progress":"S1 E3","watcher":"alex","isStarred":false,"hasNewEpisodes":false},{"title":"The Mentalist","service":"disney","status":"watching","progress":"S1 E16","watcher":"alex","isStarred":false,"hasNewEpisodes":true},{"title":"A Good Girl's Guide to Murder","service":"netflix","status":"watching","progress":"S1 E2","watcher":"alex","isStarred":false,"hasNewEpisodes":false},{"title":"Spider-Noir","service":"prime","status":"watching","progress":"S1 E5","watcher":"together","isStarred":false,"hasNewEpisodes":false},{"title":"Cape Fear","service":"appletv","status":"watching","progress":"S1 E5","watcher":"together","isStarred":false,"hasNewEpisodes":false},{"title":"Batman: Caped Crusader","service":"prime","status":"watching","progress":"S2 E5","watcher":"together","isStarred":false,"hasNewEpisodes":false},{"title":"Prison Break","service":"disney","status":"watching","progress":"S1 E2","watcher":"together","isStarred":false,"hasNewEpisodes":false}],"providerMetadata":{"anthropic":{"caller":{"type":"direct"}}}}
+
+data: {"type":"finish-step"}
+
+data: {"type":"start-step"}
+
+data: {"type":"text-start","id":"0"}
+
+data: {"type":"text-delta","id":"0","delta":"29"}
+
+data: {"type":"text-end","id":"0"}
+
+data: {"type":"finish-step"}
+
+data: {"type":"finish","finishReason":"stop"}
+
+data: [DONE]
+

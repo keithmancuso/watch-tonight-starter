@@ -1,0 +1,139 @@
+{
+ "date": "2026-12-30",
+ "stories": [
+  {
+   "section": "World",
+   "headline": "Ukraine and Russia start a second 48-hour truce",
+   "gist": "It began hours after a huge missile and drone attack on Ukraine.",
+   "visual": {
+    "type": "globe",
+    "lon": 30.52,
+    "lat": 50.45,
+    "highlight": [
+     "Ukraine"
+    ],
+    "label": "Kyiv"
+   },
+   "source": {
+    "name": "BBC",
+    "url": "https://www.bbc.com/news"
+   }
+  },
+  {
+   "section": "Weather",
+   "headline": "Storm postpones the Rose Parade for the first time ever",
+   "gist": "Heavy rain and mountain snow through New Year's Day.",
+   "visual": {
+    "type": "icon",
+    "icon": "cloud-rain-wind"
+   },
+   "source": {
+    "name": "PBS NewsHour"
+   }
+  },
+  {
+   "section": "Tech",
+   "headline": "Google says hackers stole code from its Gemini AI models",
+   "gist": "Taken in a Christmas break-in; federal agents are searching.",
+   "visual": {
+    "type": "icon",
+    "icon": "shield-alert",
+    "second": "file-code"
+   },
+   "source": {
+    "name": "BBC"
+   }
+  },
+  {
+   "section": "World",
+   "headline": "Gaza's death toll passes 75,000",
+   "gist": "Per Gaza's health ministry.",
+   "visual": {
+    "type": "stat",
+    "value": "75,000",
+    "label": "killed in Gaza"
+   },
+   "source": {
+    "name": "The Guardian"
+   }
+  },
+  {
+   "section": "Sports",
+   "headline": "Liverpool rout 10-man Aston Villa",
+   "gist": "A comeback win at Villa Park.",
+   "visual": {
+    "type": "bars",
+    "items": [
+     {
+      "label": "Liverpool",
+      "value": 5
+     },
+     {
+      "label": "Aston Villa",
+      "value": 2
+     }
+    ],
+    "unit": "goals"
+   },
+   "source": {
+    "name": "Al Jazeera"
+   }
+  },
+  {
+   "section": "World",
+   "headline": "Greece bans social media for under-15s",
+   "gist": "The ban starts on New Year's Day.",
+   "visual": {
+    "type": "globe",
+    "lon": 23.7,
+    "lat": 38.0,
+    "highlight": [
+     "Greece"
+    ],
+    "label": "Greece",
+    "zoom": 4
+   },
+   "source": {
+    "name": "Al Jazeera"
+   }
+  },
+  {
+   "section": "Business",
+   "headline": "Snap settles with dozens of states over teen safety",
+   "gist": "It will also change how Snapchat works for teens.",
+   "visual": {
+    "type": "icon",
+    "icon": "smartphone",
+    "second": "scale"
+   },
+   "source": {
+    "name": "PBS NewsHour"
+   }
+  },
+  {
+   "section": "Business",
+   "headline": "Fed officials say progress on inflation has stalled",
+   "gist": "From the minutes of the December meeting.",
+   "visual": {
+    "type": "icon",
+    "icon": "gauge"
+   },
+   "source": {
+    "name": "New York Times"
+   }
+  },
+  {
+   "section": "US",
+   "headline": "Georgia gets its first national park",
+   "gist": "Ocmulgee Mounds, in Macon.",
+   "visual": {
+    "type": "icon",
+    "icon": "mountain-snow",
+    "second": "trees"
+   },
+   "source": {
+    "name": "Washington Post"
+   }
+  }
+ ]
+}

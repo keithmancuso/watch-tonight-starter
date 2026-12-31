@@ -1,0 +1,69 @@
+targets:
+  WatchTonight:
+    type: application
+    supportedDestinations: [iOS, macOS, visionOS]
+    sources:
+      - path: WatchTonight
+        type: syncedFolder     # D28: synchronized folder — adding files under App/Features/Resources needs no regeneration
+        excludes: ["Platform/**", "Resources/AppIcon.icon/**"]
+      - path: WatchTonight/Resources/AppIcon.icon        # Icon Composer bundle (XcodeGen ≥ 2.45.1 treats .icon as a resource)
+        type: folder
+      # Platform folders stay plain groups: XcodeGen drops destinationFilters on synced folders, and the three
+      # folders share type names. Adding a Platform/<os> file requires `Scripts/generate.sh` (foundation/integrator).
+      - path: WatchTonight/Platform/iOS
+        destinationFilters: [iOS]
+      - path: WatchTonight/Platform/macOS
+        destinationFilters: [macOS]
+      - path: WatchTonight/Platform/visionOS
+        destinationFilters: [visionOS]
+    dependencies:
+      - package: WatchTonightKit
+    info:
+      path: WatchTonight/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: Watch Tonight
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        WTAPIKey: $(WT_API_KEY)          # WatchTonightKey.swift
+        LSApplicationCategoryType: public.app-category.entertainment
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        NSAppTransportSecurity:           # the Samsung TV remote talks to the TV on the home network
+          NSAllowsLocalNetworking: true
+        NSLocalNetworkUsageDescription: Watch Tonight uses your home network to work as a remote for your Samsung TV.
+        NSHumanReadableCopyright: "© 2026 Watch Tonight"
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        LSApplicationQueriesSchemes: [nflx, aiv, peacocktv, hulu, disneyplus, hbomax, youtube, vnd.youtube, spotify]
+        CFBundleURLTypes:
+          - CFBundleURLName: com.example.WatchTonight
+            CFBundleURLSchemes: [watchtonight]
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: com.example.watchtonight.showref
+            UTTypeConformsTo: [public.data]
+            UTTypeDescription: Watch Tonight Show Reference
+    entitlements:
+      path: WatchTonight/Resources/WatchTonight.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.developer.associated-domains: ["applinks:tv.example.com"]
+    settings:
+      base:
+        PRODUCT_NAME: WatchTonight
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.WatchTonight
+        TARGETED_DEVICE_FAMILY: "1,2,7"
+        SUPPORTS_MACCATALYST: NO
+        ENABLE_HARDENED_RUNTIME: YES
+        # SPEC-DEVIATION: the associated-domains entitlement needs a provisioning profile, which this machine
+        # cannot fetch (no Xcode account). Debug builds sign with the sandbox + network entitlements only.
+        "CODE_SIGN_ENTITLEMENTS[config=Debug]": WatchTonight/Resources/WatchTonight.debug.entitlements
+    scheme:
+      gatherCoverageData: true
+      testTargets:
+        - package: WatchTonightKit/WatchTonightKitTests
+      commandLineArguments:
+        "--wt-screenshot": false

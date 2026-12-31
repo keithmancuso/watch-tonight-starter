@@ -1,0 +1,24 @@
+targets:
+  WatchTonightTVTopShelf:
+    type: app-extension
+    platform: tvOS
+    sources:
+      - path: WatchTonightTVTopShelf
+        type: syncedFolder
+    dependencies:
+      - package: WatchTonightKit
+    info:
+      path: WatchTonightTVTopShelf/Info.plist
+      properties:
+        CFBundleDisplayName: Watch Tonight Top Shelf
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        WTAPIKey: $(WT_API_KEY)          # WatchTonightKey.swift
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.tv-top-shelf
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ContentProvider
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.WatchTonight.TopShelf
+        SKIP_INSTALL: YES
+        SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated   # TVServices' provider is an NSObject subclass called off-main
